@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Handdyman tablet · Book</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B3B2C;text-decoration:none}a:hover{color:#11573F}
+.hd-in::placeholder{color:#7A8A84}
+.hd-scroll::-webkit-scrollbar{display:none}
+.tb-7{flex-direction:column-reverse!important}
+.tb-7 .tb-rail{width:auto!important;flex-direction:row!important;justify-content:space-around!important;padding:8px 10px 14px!important;gap:0!important;flex-shrink:0}
+.tb-7 .tb-logo{display:none!important}
+.tb-7 .tb-main{padding:20px!important;overflow-y:auto!important}
+.tb-7 .tb-head{flex-direction:column!important;align-items:stretch!important;gap:14px!important}
+.tb-7 .tb-search{width:100%!important}
+.tb-7 .tb-cols{flex-direction:column!important;flex:none!important}
+.tb-7 .tb-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.tb-7 .tb-offers{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.tb-7 .tb-offer3{display:none!important}
+.tb-7 .tb-aside{width:auto!important}
+.tb-7 .tb-stack{flex-direction:column!important;overflow-y:auto!important}
+.tb-7 .tb-pane{width:auto!important;overflow:visible!important;flex:none!important}
+.tb-7 .tb-dark{padding:28px 24px!important}
+.tb-7 .tb-days{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.tb-7 .tb-slots{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.tb-7 .tb-form{grid-template-columns:repeat(1,minmax(0,1fr))!important}
+.tb-7 .tb-bar{flex-wrap:wrap}
+.tb-7 .tb-bar a,.tb-7 .tb-bar button{flex:1 1 100%;justify-content:center}
+.tb-7 .tb-acts{flex-wrap:wrap}
+.tb-7 .tb-acts>*{flex:1 1 40%!important}
+</style>
+</helmet>
+<div class="tb-root {{mode}}" style="width: {{w}}px; height: {{h}}px; box-sizing: border-box; background: #F3F5F4; display: flex; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0F1F1A; overflow: hidden; position: relative">
+  <nav class="tb-rail" aria-label="Main" style="width: 96px; flex-shrink: 0; background: #0B3B2C; display: flex; flex-direction: column; align-items: center; padding: 24px 0; gap: 10px">
+    <span class="tb-logo" style="width: 48px; height: 48px; border-radius: 14px; background: #2ED18A; display: flex; align-items: center; justify-content: center; margin-bottom: 18px">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B3B2C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Handdyman"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+    </span>
+    <a href="{{L.home}}" style="width: 76px; padding: 10px 0; border-radius: 14px; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: #C9E6DA">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9E6DA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Home</a>
+    <a href="{{L.book}}" style="width: 76px; padding: 10px 0; border-radius: 14px; background: #11573F; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #FFFFFF">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2ED18A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg>Services</a>
+    <a href="{{L.booking}}" style="width: 76px; padding: 10px 0; border-radius: 14px; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: #C9E6DA">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9E6DA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2M13 17v2M13 11v2"></path></svg>My booking</a>
+    <button onClick="{{openHelp}}" style="width: 76px; padding: 10px 0; border-radius: 14px; border: none; background: none; display: flex; flex-direction: column; align-items: center; gap: 5px; font: inherit; font-size: 11px; font-weight: 600; color: #C9E6DA; cursor: pointer">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9E6DA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>Help</button>
+  </nav>
+
+  <div style="flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column">
+    <div class="tb-stack hd-scroll" style="flex: 1; min-height: 0; display: flex">
+      <section class="tb-pane hd-scroll" aria-label="Choose jobs" style="width: 440px; flex-shrink: 0; box-sizing: border-box; background: #FFFFFF; padding: 24px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <a href="{{L.home}}" aria-label="Back" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 13px; border: 1.5px solid #E3E8E6; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+          </a>
+          <h1 style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.4px; flex: 1">{{svc.label}}</h1>
+          <button onClick="{{share}}" aria-label="Share" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 13px; border: 1.5px solid #E3E8E6; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"></path></svg>
+          </button>
+        </div>
+        <div role="tablist" aria-label="Choose a service" style="display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+            <button role="tab" aria-selected="{{c.on}}" onClick="{{c.pick}}" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{c.label}}</button>
+          </sc-for>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 18px; background: {{svc.bg}}">
+          <div style="width: 56px; height: 56px; border-radius: 17px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="{{svc.fg}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{svc.d}}"></path></svg>
+          </div>
+          <span style="display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 16px">{{svc.tag}}</strong><span style="font-size: 13px; color: #34433E">Vetted pros · upfront prices · pay after the job</span></span>
+        </div>
+        <span style="font-size: 13px; font-weight: 800; color: #4D5E58; margin-top: 2px">What do you need?</span>
+        <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+          <button onClick="{{o.toggle}}" aria-pressed="{{o.on}}" style="display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 15px; border: 1.5px solid {{o.border}}; background: {{o.bg}}; font: inherit; text-align: left; cursor: pointer; color: #0F1F1A">
+            <div style="width: 24px; height: 24px; flex-shrink: 0; box-sizing: border-box; border-radius: 7px; border: 2px solid {{o.boxBorder}}; background: {{o.boxBg}}; display: flex; align-items: center; justify-content: center">
+              <sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+              </sc-if>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+              <strong style="font-size: 14px">{{o.label}}</strong>
+              <span style="font-size: 12px; color: #4D5E58">{{o.sub}}</span>
+            </div>
+            <span style="font-size: 14px; font-weight: 800; white-space: nowrap">{{o.price}}</span>
+          </button>
+        </sc-for>
+        <span style="font-size: 13px; font-weight: 800; color: #4D5E58; margin-top: 2px">Payment</span>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{pays}}" as="p" hint-placeholder-count="2">
+            <button onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 14px; border: 1.5px solid {{p.border}}; background: {{p.bg}}; font: inherit; text-align: left; cursor: pointer; color: #0F1F1A">
+              <span style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: {{p.ring}}; flex-shrink: 0"></span>
+              <strong style="font-size: 13px">{{p.label}}</strong>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+
+      <section class="tb-pane hd-scroll" aria-label="When and where" style="flex: 1; min-width: 0; box-sizing: border-box; overflow-y: auto; padding: 24px 28px; display: flex; flex-direction: column; gap: 20px">
+        <h2 style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.4px">When &amp; where?</h2>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 13px; font-weight: 800; color: #4D5E58">Pick a day</span>
+          <div class="tb-days" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px">
+            <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+              <button onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="height: 68px; border-radius: 15px; border: 1.5px solid {{d.border}}; background: {{d.bg}}; color: {{d.fg}}; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer">
+                <span style="font-size: 12px; font-weight: 600">{{d.dow}}</span>
+                <span style="font-size: 19px; font-weight: 800">{{d.num}}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 13px; font-weight: 800; color: #4D5E58">Arrival window</span>
+          <div class="tb-slots" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+            <sc-for list="{{slots}}" as="s" hint-placeholder-count="6">
+              <button onClick="{{s.pick}}" aria-pressed="{{s.on}}" disabled="{{s.full}}" style="height: 48px; border-radius: 13px; border: 1.5px solid {{s.border}}; background: {{s.bg}}; color: {{s.fg}}; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px">{{s.label}}<span style="font-size: 11px; font-weight: 600">{{s.note}}</span></button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 13px; font-weight: 800; color: #4D5E58">Address &amp; contact</span>
+          <div class="tb-form" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #4D5E58">Street, building &amp; apt
+              <input class="hd-in" value="{{f.street}}" onChange="{{on.street}}" placeholder="e.g. 14 Admiralty Way, Apt 302" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 500; color: #0F1F1A; min-width: 0">
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #4D5E58">Area
+              <input class="hd-in" value="{{f.area}}" onChange="{{on.area}}" placeholder="e.g. Lekki" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 500; color: #0F1F1A; min-width: 0">
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #4D5E58">Name
+              <input class="hd-in" value="{{f.name}}" onChange="{{on.name}}" placeholder="So the pro knows who to ask for" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 500; color: #0F1F1A; min-width: 0">
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #4D5E58">Phone number
+              <input class="hd-in" type="tel" value="{{f.phone}}" onChange="{{on.phone}}" placeholder="+234 800 000 0000" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 500; color: #0F1F1A; min-width: 0">
+            </label>
+          </div>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #4D5E58">Notes for the pro (optional)
+            <input class="hd-in" value="{{f.notes}}" onChange="{{on.notes}}" placeholder="e.g. leak under the kitchen sink, parking at the back" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 500; color: #0F1F1A">
+          </label>
+        </div>
+      </section>
+    </div>
+
+    <div class="tb-bar" style="display: flex; align-items: center; gap: 16px 20px; padding: 16px 28px; background: #FFFFFF; border-top: 1px solid #E3E8E6">
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; color: #4D5E58">{{summary}}</span>
+        <strong style="font-size: 20px; font-weight: 800">{{total}}</strong>
+        <sc-if value="{{err}}" hint-placeholder-val="{{ false }}">
+          <span role="alert" style="font-size: 13px; font-weight: 600; color: #B3361F">{{err}}</span>
+        </sc-if>
+      </div>
+      <sc-if value="{{valid}}" hint-placeholder-val="{{ false }}">
+        <a href="{{L.booking}}" style="height: 54px; padding: 0 32px; border-radius: 15px; background: #0B3B2C; color: #FFFFFF; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 10px">Confirm booking
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ED18A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+        </a>
+      </sc-if>
+      <sc-if value="{{invalid}}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{check}}" style="height: 54px; padding: 0 32px; border-radius: 15px; border: none; background: #0B3B2C; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 10px; cursor: pointer">Confirm booking
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ED18A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+        </button>
+      </sc-if>
+    </div>
+  </div>
+
+  <sc-if value="{{help}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 60; background: rgba(15,31,26,.5); display: flex; align-items: center; justify-content: center; padding: 24px">
+      <div role="dialog" aria-label="Help and support" style="width: 100%; max-width: 480px; box-sizing: border-box; background: #FFFFFF; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <strong style="font-size: 21px; font-weight: 800">Help &amp; support</strong>
+          <button onClick="{{closeHelp}}" aria-label="Close help" style="width: 44px; height: 44px; border-radius: 12px; border: none; background: #F3F5F4; display: flex; align-items: center; justify-content: center; cursor: pointer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F1F1A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+          </button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <button onClick="{{hCall}}" style="height: 56px; border-radius: 14px; border: none; background: #E2F7EC; font: inherit; font-size: 14px; font-weight: 700; color: #0B3B2C; cursor: pointer">Call us</button>
+          <button onClick="{{hChat}}" style="height: 56px; border-radius: 14px; border: none; background: #E5EEFF; font: inherit; font-size: 14px; font-weight: 700; color: #10255E; cursor: pointer">WhatsApp</button>
+          <button onClick="{{hMail}}" style="height: 56px; border-radius: 14px; border: none; background: #FFF1DB; font: inherit; font-size: 14px; font-weight: 700; color: #5C3A00; cursor: pointer">Email</button>
+        </div>
+        <sc-for list="{{faqs}}" as="f" hint-placeholder-count="3">
+          <div style="border-radius: 14px; background: #F3F5F4">
+            <button onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width: 100%; display: flex; justify-content: space-between; gap: 10px; padding: 14px 16px; border: none; background: none; font: inherit; font-size: 15px; font-weight: 700; color: #0F1F1A; text-align: left; cursor: pointer">{{f.q}}<span aria-hidden="true">{{f.sign}}</span></button>
+            <sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0; padding: 0 16px 14px; font-size: 14px; line-height: 1.5; color: #4D5E58">{{f.a}}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; transform: translateX(-50%); bottom: 100px; z-index: 70; padding: 14px 18px; border-radius: 14px; background: #0F1F1A; color: #FFFFFF; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 10px; white-space: nowrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ED18A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{toast}}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"enum","options":["10","7"],"default":"10"},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+
+  say(m) { this.setState({ toast: m }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2200); }
+  common() {
+    const s7 = (this.props.size ?? '10') === '7';
+    const st = this.state;
+    const F = [
+      ['How do I pay?', 'Pay your pro by cash, card or transfer after the job, or by card in the app.'],
+      ['Can I reschedule or cancel?', 'Yes — free up to 2 hours before your arrival window, from My booking.'],
+      ['Lost your booking code?', 'Call or WhatsApp us from the number you booked with and we will resend it.']
+    ];
+    return {
+      mode: s7 ? 'tb-7' : 'tb-10', w: s7 ? 600 : 1280, h: s7 ? 960 : 800,
+      L: s7 ? { home: 'Tablet7Home.dc.html', book: 'Tablet7Book.dc.html', booking: 'Tablet7Booking.dc.html' } : { home: 'TabletHome.dc.html', book: 'TabletBook.dc.html', booking: 'TabletBooking.dc.html' },
+      toast: st.toast, help: !!st.help,
+      openHelp: () => this.setState({ help: true, faq: 0 }), closeHelp: () => this.setState({ help: false }),
+      hCall: () => this.say('Calling Handdyman support…'), hChat: () => this.say('Opening WhatsApp chat…'), hMail: () => this.say('Opening email to support…'),
+      faqs: F.map(([q, a], i) => ({ q, a, open: st.faq === i, sign: st.faq === i ? '–' : '+', toggle: () => this.setState({ faq: st.faq === i ? -1 : i }) }))
+    };
+  }
+
+  constructor(p) {
+    super(p);
+    this.state = { toast: '', help: false, faq: 0, svc: 'plumbing', sel: { leak: true }, day: 1, slot: 'b', pay: 'after', f: { street: '', area: '', name: '', phone: '', notes: '' }, err: '' };
+  }
+  renderVals() {
+    const I = {
+      plumbing: 'M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z',
+      electrical: 'M13 2 3 14h9l-1 8 10-12h-9l1-8z',
+      carpentry: 'm15 12-8.5 8.5a2.12 2.12 0 0 1-3-3L12 9 M17.64 15 22 10.64 m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91',
+      painting: 'M4 2h12a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M18 5h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-8a2 2 0 0 0-2 2v2 M9 15h2a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z',
+      ac: 'M2 12h20 M12 2v20 m20 16-4-4 4-4 m4 8 4 4-4 4 m16 4-4 4-4-4 m8 20 4-4 4 4',
+      appliance: 'M5 2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M12 18a5 5 0 1 0 0-10 5 5 0 0 0 0 10z M7 6h.01 M10 6h.01',
+      assembly: 'M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3 M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z M4 18v2 M20 18v2',
+      cleaning: 'M9.94 15.5a2 2 0 0 0-1.44-1.44l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.13a.5.5 0 0 1 .96 0l1.58 6.13a2 2 0 0 0 1.44 1.44l6.13 1.58a.5.5 0 0 1 0 .96l-6.13 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0z M20 3v4 M22 5h-4',
+      pest: 'm8 2 1.88 1.88 M14.12 3.88 16 2 M9 7.13v-1a3 3 0 1 1 6 0v1 M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6 M12 20v-9 M6.53 9C4.6 8.8 3 7.1 3 5 M6 13H2 M3 21c0-2.1 1.7-3.9 3.8-4 M20.97 5c0 2.1-1.6 3.8-3.5 4 M22 13h-4 M17.2 17c2.1.1 3.8 1.9 3.8 4',
+      moving: 'M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2 M15 18H9 M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14 M17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+      gardening: 'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12',
+      locksmith: 'M7.5 21a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11z m21 2-9.6 9.6 m15.5 7.5 3 3L22 7l-3-3'
+    };
+
+    const st = this.state;
+    const fmt = (n) => '₦' + n.toLocaleString('en-NG');
+    const SV = {
+      plumbing: { label: 'Plumbing', bg: '#E5EEFF', fg: '#2453C4', tag: 'Leaks, taps, drains & heaters', jobs: [['leak', 'Leak repair', 'Taps, pipes, under-sink', 15000], ['tap', 'Tap or mixer install', 'Kitchen or bathroom', 12000], ['toilet', 'Toilet repair', 'Flush, cistern, seal', 18000], ['drain', 'Drain unblocking', 'Sink, shower, floor drain', 14000], ['heater', 'Water heater service', 'Check, descale, fix', 25000]] },
+      electrical: { label: 'Electrical', bg: '#FFF1DB', fg: '#A55D00', tag: 'Sockets, lights, breakers & fans', jobs: [['socket', 'Socket repair', 'Dead or sparking sockets', 10000], ['light', 'Light fitting', 'Ceiling, wall or outdoor', 12000], ['fan', 'Ceiling fan install', 'Mount and wire', 15000], ['breaker', 'Breaker / fuse fault', 'Trips and outages', 18000]] },
+      ac: { label: 'AC repair', bg: '#E5EEFF', fg: '#2453C4', tag: 'Service, gas top-up & faults', jobs: [['service', 'AC service', 'Clean filters and coils', 15000], ['gas', 'Gas top-up', 'Recharge refrigerant', 25000], ['leakac', 'Water leak fix', 'Drain line and tray', 18000], ['install', 'AC installation', 'Split unit, per unit', 45000]] },
+      painting: { label: 'Painting', bg: '#EEEAFF', fg: '#5A3FF0', tag: 'Touch-ups or whole rooms', jobs: [['wall', 'One wall', 'Up to 4 m wide', 35000], ['room', 'One room', 'Walls only', 80000], ['touch', 'Touch-ups', 'Marks and patches', 20000]] },
+      carpentry: { label: 'Carpentry', bg: '#FFE7E2', fg: '#C2412D', tag: 'Doors, shelves & cabinets', jobs: [['door', 'Door repair', 'Hinges, handles, alignment', 15000], ['shelf', 'Shelf install', 'Per shelf', 10000], ['cabinet', 'Cabinet fix', 'Doors, drawers, runners', 18000]] },
+      appliance: { label: 'Appliances', bg: '#E2F7EC', fg: '#0E7A4B', tag: 'Washers, fridges & cookers', jobs: [['washer', 'Washing machine', 'Not draining or spinning', 15000], ['fridge', 'Fridge / freezer', 'Not cooling', 18000], ['cooker', 'Cooker / oven', 'Burners and ignition', 12000]] }
+    };
+    const svc = { ...SV[st.svc], d: I[st.svc] };
+    let total = 0; const picked = [];
+    const options = svc.jobs.map(([id, label, sub, price]) => {
+      const on = !!st.sel[id];
+      if (on) { total += price; picked.push(label); }
+      return { label, sub, on, price: 'from ' + fmt(price), border: on ? '#11573F' : '#E3E8E6', bg: on ? '#F0FAF5' : '#FFFFFF', boxBorder: on ? '#11573F' : '#B9C6C1', boxBg: on ? '#11573F' : '#FFFFFF', toggle: () => this.setState({ sel: { ...st.sel, [id]: !on }, err: '' }) };
+    });
+    const chips = Object.keys(SV).map((k) => { const on = st.svc === k; return { label: SV[k].label, on, border: on ? '#0B3B2C' : '#E3E8E6', bg: on ? '#0B3B2C' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0F1F1A', pick: () => this.setState({ svc: k, sel: {} }) }; });
+    const D = [['Mon', 7], ['Tue', 8], ['Wed', 9], ['Thu', 10], ['Fri', 11], ['Sat', 12], ['Sun', 13]];
+    const days = D.map(([dow, num], i) => { const on = st.day === i; return { dow, num, on, border: on ? '#0B3B2C' : '#E3E8E6', bg: on ? '#0B3B2C' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0F1F1A', pick: () => this.setState({ day: i }) }; });
+    const S = [['a', '8 – 10 am', false], ['b', '10 – 12 pm', false], ['c', '12 – 2 pm', true], ['d', '2 – 4 pm', false], ['e', '4 – 6 pm', false], ['f', '6 – 8 pm', false]];
+    const slots = S.map(([id, label, full]) => { const on = st.slot === id; return { label, full, note: full ? 'Full' : '', on, border: on ? '#11573F' : '#E3E8E6', bg: full ? '#E8ECEA' : (on ? '#E2F7EC' : '#FFFFFF'), fg: full ? '#5F6F69' : '#0F1F1A', pick: () => { if (!full) this.setState({ slot: id }); } }; });
+    const P = [['after', 'Pay after the job'], ['now', 'Pay in app']];
+    const pays = P.map(([id, label]) => { const on = st.pay === id; return { label, on, border: on ? '#11573F' : '#E3E8E6', bg: on ? '#F0FAF5' : '#FFFFFF', ring: on ? '6px solid #11573F' : '2px solid #B9C6C1', pick: () => this.setState({ pay: id }) }; });
+    const f = st.f;
+    const missing = [];
+    if (!picked.length) missing.push('a job');
+    if (!f.street.trim()) missing.push('street');
+    if (!f.area.trim()) missing.push('area');
+    if (!f.name.trim()) missing.push('name');
+    if (f.phone.replace(/\D/g, '').length < 10) missing.push('phone number');
+    const set = (k) => (e) => this.setState({ f: { ...st.f, [k]: e.target.value }, err: '' });
+    const day = D[st.day]; const slot = S.find((s) => s[0] === st.slot);
+    return {
+      ...this.common(),
+      svc, chips, options, days, slots, pays,
+      f, on: { street: set('street'), area: set('area'), name: set('name'), phone: set('phone'), notes: set('notes') },
+      valid: missing.length === 0, invalid: missing.length > 0, err: st.err,
+      check: () => this.setState({ err: 'Please add ' + missing.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' }),
+      share: () => this.say(svc.label + ' link copied'),
+      total: 'from ' + fmt(total),
+      summary: (picked.length ? picked.join(', ') : 'No job selected') + ' · ' + day[0] + ' ' + day[1] + ' Dec, ' + slot[1]
+    };
+  }
+}
+</script>
+</body>
+</html>

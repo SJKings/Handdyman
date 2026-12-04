@@ -1,0 +1,15 @@
+{
+  "name": "@handdyman/shared",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Handdyman catalogue, booking rules and data store shared by the website, admin and mobile app",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./store": { "types": "./store.d.ts", "default": "./store.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "index.d.ts", "store.js", "store.d.ts"],
+  "scripts": { "test": "node test.js" }
+}

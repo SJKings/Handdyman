@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Handdyman · Home</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B3B2C;text-decoration:none}a:hover{color:#11573F}
+.hd-scroll::-webkit-scrollbar{display:none}
+.hd-in::placeholder{color:#7A8A84}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; display: flex; flex-direction: column; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0F1F1A; overflow: hidden; position: relative">
+
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 12px">
+    <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 38px; height: 38px; border-radius: 11px; background: #0B3B2C; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2ED18A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+      </div>
+      <span style="font-size: 23px; font-weight: 800; letter-spacing: -0.5px; color: #0B3B2C">Handdyman</span>
+    </a>
+    <button onClick="{{openMenu}}" aria-label="Open menu" style="width: 46px; height: 46px; border-radius: 13px; border: none; background: #0B3B2C; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2ED18A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+  </header>
+
+  <div class="hd-scroll" style="flex: 1; overflow-y: auto; padding: 4px 20px 24px; display: flex; flex-direction: column; gap: 20px">
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <button onClick="{{openArea}}" style="align-self: flex-start; display: flex; align-items: center; gap: 6px; border: none; background: none; padding: 0; font: inherit; font-size: 13px; color: #4D5E58; cursor: pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#11573F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        <span>Service area: <strong style="color: #0F1F1A">{{area}}</strong></span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4D5E58" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+      </button>
+      <h1 style="margin: 0; font-size: 27px; line-height: 1.2; font-weight: 800; letter-spacing: -0.6px">What needs fixing today?</h1>
+    </div>
+
+    <label style="display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; border-radius: 14px; background: #F3F5F4; border: 1px solid #E3E8E6">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4D5E58" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search services</span>
+      <input class="hd-in" type="search" value="{{q}}" onChange="{{onSearch}}" placeholder="Search plumbing, AC, painting…" style="flex: 1; border: none; background: transparent; font: inherit; font-size: 15px; color: #0F1F1A; outline: none">
+    </label>
+
+    <sc-if value="{{searching}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 13px; font-weight: 700; color: #4D5E58">{{resultLabel}}</span>
+        <sc-for list="{{results}}" as="s" hint-placeholder-count="2">
+          <a href="Service.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: #F3F5F4; color: #0F1F1A">
+            <span style="width: 40px; height: 40px; border-radius: 12px; background: {{s.bg}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{s.fg}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.d}}"></path></svg>
+            </span>
+            <strong style="flex: 1; font-size: 15px">{{s.label}}</strong>
+            <span style="font-size: 13px; color: #4D5E58">{{s.from}}</span>
+          </a>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{notSearching}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 18px; background: #0B3B2C; color: #FFFFFF">
+          <div style="width: 46px; height: 46px; flex-shrink: 0; border-radius: 14px; background: #2ED18A; display: flex; align-items: center; justify-content: center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B3B2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 3px">
+            <strong style="font-size: 15px">Same-day pros, upfront prices</strong>
+            <span style="font-size: 13px; line-height: 1.4; color: #C9E6DA">Book in a minute and get a booking code to track your job.</span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <sc-for list="{{featured}}" as="s" hint-placeholder-count="2">
+            <a href="Service.dc.html" style="position: relative; height: 150px; border-radius: 18px; background: #F3F5F4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #0F1F1A">
+              <sc-if value="{{s.badge}}" hint-placeholder-val="{{ true }}">
+                <span style="position: absolute; top: 10px; left: 10px; padding: 4px 9px; border-radius: 8px; background: #2ED18A; color: #0B3B2C; font-size: 11px; font-weight: 800">{{s.badge}}</span>
+              </sc-if>
+              <div style="width: 64px; height: 64px; border-radius: 20px; background: {{s.bg}}; display: flex; align-items: center; justify-content: center">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="{{s.fg}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.d}}"></path></svg>
+              </div>
+              <span style="font-size: 16px; font-weight: 700">{{s.label}}</span>
+            </a>
+          </sc-for>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{small}}" as="s" hint-placeholder-count="8">
+            <a href="Service.dc.html" style="height: 104px; border-radius: 16px; background: #F3F5F4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #0F1F1A; padding: 0 4px; text-align: center">
+              <div style="width: 44px; height: 44px; border-radius: 14px; background: {{s.bg}}; display: flex; align-items: center; justify-content: center">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{s.fg}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.d}}"></path></svg>
+              </div>
+              <span style="font-size: 12px; font-weight: 600; line-height: 1.2">{{s.label}}</span>
+            </a>
+          </sc-for>
+        </div>
+        <a href="Services.dc.html" style="align-self: center; margin-top: -6px; padding: 10px 16px; font-size: 14px; font-weight: 700; color: #11573F">View all 12 services →</a>
+
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; align-items: baseline; justify-content: space-between">
+            <h2 style="margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.3px">Top offers</h2>
+            <a href="Services.dc.html" style="font-size: 13px; font-weight: 700; color: #11573F">See all</a>
+          </div>
+          <div class="hd-scroll" style="display: flex; gap: 12px; overflow-x: auto; margin: 0 -20px; padding: 0 20px">
+            <button onClick="{{copyFix}}" style="flex: 0 0 260px; height: 168px; box-sizing: border-box; border: none; border-radius: 20px; background: #5A3FF0; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; text-align: left; font: inherit; color: #FFFFFF; position: relative; overflow: hidden; cursor: pointer">
+              <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#7B64FF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: -18px; top: -10px"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path></svg>
+              <span style="font-size: 14px; font-weight: 700; color: #DCD5FF; position: relative">Plumbing</span>
+              <span style="display: flex; flex-direction: column; gap: 8px; position: relative">
+                <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #2ED18A; color: #0B3B2C; font-size: 12px; font-weight: 800">15% off first fix</span>
+                <strong style="font-size: 22px; line-height: 1.15; letter-spacing: -0.3px">Leaks fixed, fast</strong>
+                <span style="font-size: 13px; color: #DCD5FF">Code: FIX15 · tap to copy</span>
+              </span>
+            </button>
+            <button onClick="{{copyCool}}" style="flex: 0 0 260px; height: 168px; box-sizing: border-box; border: none; border-radius: 20px; background: #11573F; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; text-align: left; font: inherit; color: #FFFFFF; position: relative; overflow: hidden; cursor: pointer">
+              <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#2A7A5D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: -18px; top: -10px"><path d="M2 12h20 M12 2v20 m20 16-4-4 4-4 m4 8 4 4-4 4 m16 4-4 4-4-4 m8 20 4-4 4 4"></path></svg>
+              <span style="font-size: 14px; font-weight: 700; color: #C9E6DA; position: relative">AC repair</span>
+              <span style="display: flex; flex-direction: column; gap: 8px; position: relative">
+                <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #2ED18A; color: #0B3B2C; font-size: 12px; font-weight: 800">Free check-up</span>
+                <strong style="font-size: 22px; line-height: 1.15; letter-spacing: -0.3px">Cool home, calm you</strong>
+                <span style="font-size: 13px; color: #C9E6DA">Code: COOLAIR · tap to copy</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div style="padding: 16px; border-radius: 18px; border: 1.5px dashed #9DBFB1; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <strong style="font-size: 15px">Already booked?</strong>
+            <span style="font-size: 13px; color: #4D5E58">Enter your booking code to see your pro and arrival time.</span>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <label style="flex: 1; display: flex; align-items: center; height: 48px; padding: 0 14px; border-radius: 12px; background: #F3F5F4; border: 1.5px solid {{codeBorder}}">
+              <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Booking code</span>
+              <input class="hd-in" value="{{code}}" onChange="{{onCode}}" placeholder="HD-XXXXX" style="width: 100%; border: none; background: transparent; font: inherit; font-size: 15px; font-weight: 700; letter-spacing: 1px; outline: none; color: #0F1F1A; text-transform: uppercase">
+            </label>
+            <sc-if value="{{codeOk}}" hint-placeholder-val="{{ false }}">
+              <a href="Track.dc.html" style="height: 48px; padding: 0 18px; border-radius: 12px; background: #0B3B2C; color: #FFFFFF; font-size: 14px; font-weight: 700; display: flex; align-items: center">Track</a>
+            </sc-if>
+            <sc-if value="{{codeNotOk}}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{checkCode}}" style="height: 48px; padding: 0 18px; border-radius: 12px; border: none; background: #0B3B2C; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Track</button>
+            </sc-if>
+          </div>
+          <sc-if value="{{codeError}}" hint-placeholder-val="{{ false }}">
+            <span role="alert" style="font-size: 12px; font-weight: 600; color: #B3361F">{{codeError}}</span>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <nav aria-label="Main" style="display: flex; justify-content: space-around; padding: 10px 12px 22px; border-top: 1px solid #E8ECEA; background: #FFFFFF">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; font-size: 11px; font-weight: 700; color: #0B3B2C">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#E2F7EC" stroke="#0B3B2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Home</a>
+    <a href="Services.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; font-size: 11px; font-weight: 600; color: #4D5E58">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4D5E58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg>Services</a>
+    <a href="Track.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; font-size: 11px; font-weight: 600; color: #4D5E58">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4D5E58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2M13 17v2M13 11v2"></path></svg>My booking</a>
+    <a href="Help.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; font-size: 11px; font-weight: 600; color: #4D5E58">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4D5E58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>Help</a>
+  </nav>
+
+  <!-- MENU DRAWER -->
+  <sc-if value="{{menu}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 30; display: flex">
+      <button onClick="{{closeMenu}}" aria-label="Close menu" style="flex: 1; border: none; background: rgba(15,31,26,.5); cursor: pointer"></button>
+      <nav aria-label="Menu" style="width: 300px; box-sizing: border-box; background: #0B3B2C; color: #FFFFFF; padding: 22px 20px; display: flex; flex-direction: column; gap: 6px">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px">
+          <strong style="font-size: 20px; font-weight: 800">Menu</strong>
+          <button onClick="{{closeMenu}}" aria-label="Close menu" style="width: 44px; height: 44px; border-radius: 12px; border: none; background: #11573F; display: flex; align-items: center; justify-content: center; cursor: pointer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+          </button>
+        </div>
+        <a href="Main.dc.html" style="padding: 14px 12px; border-radius: 12px; background: #11573F; color: #FFFFFF; font-size: 16px; font-weight: 700">Home</a>
+        <a href="Services.dc.html" style="padding: 14px 12px; border-radius: 12px; color: #FFFFFF; font-size: 16px; font-weight: 600">All services</a>
+        <a href="Track.dc.html" style="padding: 14px 12px; border-radius: 12px; color: #FFFFFF; font-size: 16px; font-weight: 600">My booking</a>
+        <a href="Help.dc.html" style="padding: 14px 12px; border-radius: 12px; color: #FFFFFF; font-size: 16px; font-weight: 600">Help &amp; FAQ</a>
+        <button onClick="{{openArea}}" style="padding: 14px 12px; border-radius: 12px; border: none; background: none; text-align: left; font: inherit; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">Change area · {{area}}</button>
+        <div style="flex: 1"></div>
+        <button onClick="{{callSupport}}" style="height: 52px; border-radius: 14px; border: none; background: #2ED18A; color: #0B3B2C; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer">Call support</button>
+      </nav>
+    </div>
+  </sc-if>
+
+  <!-- AREA SHEET -->
+  <sc-if value="{{areaOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column">
+      <button onClick="{{closeArea}}" aria-label="Close" style="flex: 1; border: none; background: rgba(15,31,26,.5); cursor: pointer"></button>
+      <div role="dialog" aria-label="Choose your area" style="background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 10px">
+        <strong style="font-size: 19px; font-weight: 800">Where do you need help?</strong>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{areas}}" as="a" hint-placeholder-count="8">
+            <button onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="height: 48px; border-radius: 13px; border: 1.5px solid {{a.border}}; background: {{a.bg}}; font: inherit; font-size: 14px; font-weight: 700; color: #0F1F1A; cursor: pointer">{{a.name}}</button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 20px; right: 20px; bottom: 96px; z-index: 50; padding: 14px 16px; border-radius: 14px; background: #0F1F1A; color: #FFFFFF; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 10px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ED18A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{toast}}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { menu: false, areaOpen: false, area: 'Lekki, Lagos', q: '', code: '', codeError: '', toast: '' }; }
+  say(m) { this.setState({ toast: m }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2200); }
+  renderVals() {
+    const I = {
+      plumbing: 'M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z',
+      electrical: 'M13 2 3 14h9l-1 8 10-12h-9l1-8z',
+      carpentry: 'm15 12-8.5 8.5a2.12 2.12 0 0 1-3-3L12 9 M17.64 15 22 10.64 m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91',
+      painting: 'M4 2h12a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M18 5h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-8a2 2 0 0 0-2 2v2 M9 15h2a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z',
+      ac: 'M2 12h20 M12 2v20 m20 16-4-4 4-4 m4 8 4 4-4 4 m16 4-4 4-4-4 m8 20 4-4 4 4',
+      appliance: 'M5 2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M12 18a5 5 0 1 0 0-10 5 5 0 0 0 0 10z M7 6h.01 M10 6h.01',
+      assembly: 'M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3 M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z M4 18v2 M20 18v2',
+      cleaning: 'M9.94 15.5a2 2 0 0 0-1.44-1.44l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.13a.5.5 0 0 1 .96 0l1.58 6.13a2 2 0 0 0 1.44 1.44l6.13 1.58a.5.5 0 0 1 0 .96l-6.13 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0z M20 3v4 M22 5h-4',
+      pest: 'm8 2 1.88 1.88 M14.12 3.88 16 2 M9 7.13v-1a3 3 0 1 1 6 0v1 M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6 M12 20v-9 M6.53 9C4.6 8.8 3 7.1 3 5 M6 13H2 M3 21c0-2.1 1.7-3.9 3.8-4 M20.97 5c0 2.1-1.6 3.8-3.5 4 M22 13h-4 M17.2 17c2.1.1 3.8 1.9 3.8 4',
+      moving: 'M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2 M15 18H9 M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14 M17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+      gardening: 'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12',
+      locksmith: 'M7.5 21a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11z m21 2-9.6 9.6 m15.5 7.5 3 3L22 7l-3-3'
+    };
+    const C = { blue: { bg: '#E5EEFF', fg: '#2453C4' }, amber: { bg: '#FFF1DB', fg: '#A55D00' }, mint: { bg: '#E2F7EC', fg: '#0E7A4B' }, violet: { bg: '#EEEAFF', fg: '#5A3FF0' }, coral: { bg: '#FFE7E2', fg: '#C2412D' } };
+    const ALL = [
+      ['plumbing', 'Plumbing', 'blue', 12000], ['electrical', 'Electrical', 'amber', 10000], ['carpentry', 'Carpentry', 'coral', 15000],
+      ['painting', 'Painting', 'violet', 35000], ['ac', 'AC repair', 'blue', 15000], ['appliance', 'Appliances', 'mint', 12000],
+      ['assembly', 'Furniture assembly', 'amber', 10000], ['cleaning', 'Deep cleaning', 'violet', 30000], ['pest', 'Pest control', 'mint', 25000],
+      ['moving', 'Moving help', 'coral', 40000], ['gardening', 'Gardening', 'mint', 15000], ['locksmith', 'Locksmith', 'amber', 10000]
+    ];
+    const mk = ([id, label, c, from], badge) => ({ id, label, d: I[id], bg: C[c].bg, fg: C[c].fg, badge: badge || '', from: 'from ₦' + from.toLocaleString('en-NG') });
+    const st = this.state;
+    const q = st.q.trim().toLowerCase();
+    const results = q ? ALL.filter((s) => s[1].toLowerCase().includes(q)).map((s) => mk(s)) : [];
+    const AREAS = ['Lekki, Lagos', 'Ikeja, Lagos', 'Victoria Island, Lagos', 'Yaba, Lagos', 'Surulere, Lagos', 'Ajah, Lagos', 'Wuse, Abuja', 'Maitama, Abuja'];
+    const codeOk = /^HD-?[A-Z0-9]{5}$/.test(st.code.trim().toUpperCase());
+    return {
+      featured: [mk(ALL[0], 'Same day'), mk(ALL[1])],
+      small: [ALL[2], ALL[3], ALL[4], ALL[5], ALL[6], ALL[7], ALL[8], ALL[9]].map((s) => mk(s)),
+      q: st.q, searching: !!q, notSearching: !q, results,
+      resultLabel: results.length ? results.length + (results.length === 1 ? ' service found' : ' services found') : 'No service matches “' + st.q + '”',
+      onSearch: (e) => this.setState({ q: e.target.value }),
+      area: st.area, menu: st.menu, areaOpen: st.areaOpen,
+      openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
+      openArea: () => this.setState({ areaOpen: true, menu: false }), closeArea: () => this.setState({ areaOpen: false }),
+      areas: AREAS.map((name) => ({ name, on: st.area === name, border: st.area === name ? '#11573F' : '#E3E8E6', bg: st.area === name ? '#E2F7EC' : '#FFFFFF', pick: () => { this.setState({ area: name, areaOpen: false }); this.say('Showing pros in ' + name); } })),
+      code: st.code, codeOk, codeNotOk: !codeOk, codeError: st.codeError,
+      codeBorder: st.codeError ? '#B3361F' : '#F3F5F4',
+      onCode: (e) => this.setState({ code: e.target.value, codeError: '' }),
+      checkCode: () => this.setState({ codeError: st.code.trim() ? 'Codes look like HD-7K3Q9. Check your text message.' : 'Enter the booking code from your text message.' }),
+      copyFix: () => this.say('Code FIX15 copied'), copyCool: () => this.say('Code COOLAIR copied'),
+      callSupport: () => { this.setState({ menu: false }); this.say('Calling Handdyman support…'); },
+      toast: st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

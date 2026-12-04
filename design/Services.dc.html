@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Handdyman · All services</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B3B2C;text-decoration:none}a:hover{color:#11573F}
+.hd-scroll::-webkit-scrollbar{display:none}
+.hd-in::placeholder{color:#7A8A84}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; display: flex; flex-direction: column; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0F1F1A; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 14px; padding: 18px 20px 12px">
+    <a href="Main.dc.html" aria-label="Back" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 13px; border: 1.5px solid #E3E8E6; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-size: 22px; font-weight: 800">All services</h1>
+  </header>
+
+  <div style="padding: 0 20px 12px">
+    <label style="display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 16px; border-radius: 14px; background: #F3F5F4; border: 1px solid #E3E8E6">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4D5E58" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search services</span>
+      <input class="hd-in" type="search" value="{{q}}" onChange="{{onSearch}}" placeholder="Search services" style="flex: 1; border: none; background: transparent; font: inherit; font-size: 15px; color: #0F1F1A; outline: none">
+    </label>
+  </div>
+
+  <div class="hd-scroll" style="flex: 1; overflow-y: auto; padding: 4px 20px 24px; display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{list}}" as="s" hint-placeholder-count="12">
+      <a href="Service.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 16px; background: #F3F5F4; color: #0F1F1A">
+        <span style="width: 48px; height: 48px; border-radius: 15px; background: {{s.bg}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{s.fg}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.d}}"></path></svg>
+        </span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+          <strong style="font-size: 15px">{{s.label}}</strong>
+          <span style="font-size: 12px; color: #4D5E58">{{s.desc}}</span>
+        </span>
+        <span style="font-size: 12px; font-weight: 700; color: #11573F; white-space: nowrap">{{s.from}}</span>
+      </a>
+    </sc-for>
+    <sc-if value="{{none}}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 32px 12px; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center">
+        <strong style="font-size: 16px">No service matches “{{q}}”</strong>
+        <a href="Help.dc.html" style="font-size: 14px; font-weight: 700; color: #11573F">Ask us for a custom job →</a>
+      </div>
+    </sc-if>
+  </div>
+
+  <nav aria-label="Main" style="display: flex; justify-content: space-around; padding: 10px 12px 22px; border-top: 1px solid #E8ECEA; background: #FFFFFF">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; font-size: 11px; font-weight: 600; color: #4D5E58">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4D5E58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Home</a>
+    <a href="Services.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; font-size: 11px; font-weight: 700; color: #0B3B2C">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#E2F7EC" stroke="#0B3B2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg>Services</a>
+    <a href="Track.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; font-size: 11px; font-weight: 600; color: #4D5E58">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4D5E58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2M13 17v2M13 11v2"></path></svg>My booking</a>
+    <a href="Help.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; font-size: 11px; font-weight: 600; color: #4D5E58">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4D5E58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>Help</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { q: '' }; }
+  renderVals() {
+    const I = {
+      plumbing: 'M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z',
+      electrical: 'M13 2 3 14h9l-1 8 10-12h-9l1-8z',
+      carpentry: 'm15 12-8.5 8.5a2.12 2.12 0 0 1-3-3L12 9 M17.64 15 22 10.64 m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91',
+      painting: 'M4 2h12a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M18 5h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-8a2 2 0 0 0-2 2v2 M9 15h2a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z',
+      ac: 'M2 12h20 M12 2v20 m20 16-4-4 4-4 m4 8 4 4-4 4 m16 4-4 4-4-4 m8 20 4-4 4 4',
+      appliance: 'M5 2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M12 18a5 5 0 1 0 0-10 5 5 0 0 0 0 10z M7 6h.01 M10 6h.01',
+      assembly: 'M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3 M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z M4 18v2 M20 18v2',
+      cleaning: 'M9.94 15.5a2 2 0 0 0-1.44-1.44l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.13a.5.5 0 0 1 .96 0l1.58 6.13a2 2 0 0 0 1.44 1.44l6.13 1.58a.5.5 0 0 1 0 .96l-6.13 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0z M20 3v4 M22 5h-4',
+      pest: 'm8 2 1.88 1.88 M14.12 3.88 16 2 M9 7.13v-1a3 3 0 1 1 6 0v1 M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6 M12 20v-9 M6.53 9C4.6 8.8 3 7.1 3 5 M6 13H2 M3 21c0-2.1 1.7-3.9 3.8-4 M20.97 5c0 2.1-1.6 3.8-3.5 4 M22 13h-4 M17.2 17c2.1.1 3.8 1.9 3.8 4',
+      moving: 'M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2 M15 18H9 M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14 M17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+      gardening: 'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12',
+      locksmith: 'M7.5 21a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11z m21 2-9.6 9.6 m15.5 7.5 3 3L22 7l-3-3'
+    };
+    const C = { blue: ['#E5EEFF', '#2453C4'], amber: ['#FFF1DB', '#A55D00'], mint: ['#E2F7EC', '#0E7A4B'], violet: ['#EEEAFF', '#5A3FF0'], coral: ['#FFE7E2', '#C2412D'] };
+    const L = [
+      ['plumbing', 'Plumbing', 'blue', 12000, 'Leaks, taps, toilets, drains, heaters'],
+      ['electrical', 'Electrical', 'amber', 10000, 'Sockets, lights, breakers, fans'],
+      ['carpentry', 'Carpentry', 'coral', 15000, 'Doors, hinges, shelves, cabinets'],
+      ['painting', 'Painting', 'violet', 35000, 'Touch-ups or whole rooms'],
+      ['ac', 'AC repair', 'blue', 15000, 'Service, gas top-up, faults'],
+      ['appliance', 'Appliances', 'mint', 12000, 'Washers, fridges, cookers'],
+      ['assembly', 'Furniture assembly', 'amber', 10000, 'Beds, wardrobes, desks, TV mounts'],
+      ['cleaning', 'Deep cleaning', 'violet', 30000, 'Move-in, move-out, post-repair'],
+      ['pest', 'Pest control', 'mint', 25000, 'Cockroaches, ants, rodents'],
+      ['moving', 'Moving help', 'coral', 40000, 'Loading, lifting, small moves'],
+      ['gardening', 'Gardening', 'mint', 15000, 'Trimming, planting, lawns'],
+      ['locksmith', 'Locksmith', 'amber', 10000, 'Lock-outs and lock changes']
+    ];
+    const q = this.state.q.trim().toLowerCase();
+    const list = L.filter((s) => !q || (s[1] + ' ' + s[4]).toLowerCase().includes(q))
+      .map(([id, label, c, from, desc]) => ({ label, desc, d: I[id], bg: C[c][0], fg: C[c][1], from: 'from ₦' + from.toLocaleString('en-NG') }));
+    return { list, q: this.state.q, none: list.length === 0, onSearch: (e) => this.setState({ q: e.target.value }) };
+  }
+}
+</script>
+</body>
+</html>

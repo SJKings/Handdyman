@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Handdyman · Help</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B3B2C;text-decoration:none}a:hover{color:#11573F}
+.hd-scroll::-webkit-scrollbar{display:none}
+.hd-in::placeholder{color:#7A8A84}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; display: flex; flex-direction: column; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0F1F1A; overflow: hidden; position: relative">
+  <header style="display: flex; align-items: center; gap: 14px; padding: 18px 20px 12px">
+    <a href="Main.dc.html" aria-label="Back" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 13px; border: 1.5px solid #E3E8E6; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-size: 22px; font-weight: 800">Help &amp; support</h1>
+  </header>
+
+  <div class="hd-scroll" style="flex: 1; overflow-y: auto; padding: 4px 20px 24px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <button onClick="{{call}}" style="height: 84px; border-radius: 16px; border: none; background: #E2F7EC; font: inherit; font-size: 13px; font-weight: 700; color: #0B3B2C; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E7A4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>Call us</button>
+      <button onClick="{{chat}}" style="height: 84px; border-radius: 16px; border: none; background: #E5EEFF; font: inherit; font-size: 13px; font-weight: 700; color: #10255E; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2453C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>WhatsApp</button>
+      <button onClick="{{email}}" style="height: 84px; border-radius: 16px; border: none; background: #FFF1DB; font: inherit; font-size: 13px; font-weight: 700; color: #5C3A00; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A55D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg>Email</button>
+    </div>
+
+    <form onSubmit="{{resend}}" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 18px; background: #0B3B2C; color: #FFFFFF">
+      <strong style="font-size: 16px">Lost your booking code?</strong>
+      <span style="font-size: 13px; color: #C9E6DA; margin-top: -4px">Enter the phone number you booked with and we'll text it again.</span>
+      <div style="display: flex; gap: 8px">
+        <label style="flex: 1; display: flex">
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Phone number</span>
+          <input class="hd-in" type="tel" value="{{phone}}" onChange="{{onPhone}}" placeholder="+234 800 000 0000" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px; border-radius: 12px; border: 1.5px solid #2A7A5D; background: #11573F; font: inherit; font-size: 15px; color: #FFFFFF">
+        </label>
+        <button type="submit" style="height: 48px; padding: 0 16px; border-radius: 12px; border: none; background: #2ED18A; color: #0B3B2C; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">Resend</button>
+      </div>
+      <sc-if value="{{phoneError}}" hint-placeholder-val="{{ false }}">
+        <span role="alert" style="font-size: 12px; font-weight: 600; color: #FFB4A6">{{phoneError}}</span>
+      </sc-if>
+    </form>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0 0 4px; font-size: 18px; font-weight: 800">Common questions</h2>
+      <sc-for list="{{faqs}}" as="f" hint-placeholder-count="5">
+        <div style="border-radius: 16px; background: #F3F5F4">
+          <button onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border: none; background: none; font: inherit; font-size: 15px; font-weight: 700; color: #0F1F1A; text-align: left; cursor: pointer">{{f.q}}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4D5E58" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; transform: {{f.rot}}"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; padding: 0 16px 16px; font-size: 14px; line-height: 1.55; color: #4D5E58">{{f.a}}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="display: flex; justify-content: space-around; padding: 10px 12px 22px; border-top: 1px solid #E8ECEA; background: #FFFFFF">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; font-size: 11px; font-weight: 600; color: #4D5E58">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4D5E58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Home</a>
+    <a href="Services.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; font-size: 11px; font-weight: 600; color: #4D5E58">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4D5E58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg>Services</a>
+    <a href="Track.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; font-size: 11px; font-weight: 600; color: #4D5E58">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4D5E58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2M13 17v2M13 11v2"></path></svg>My booking</a>
+    <a href="Help.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; font-size: 11px; font-weight: 700; color: #0B3B2C">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#E2F7EC" stroke="#0B3B2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>Help</a>
+  </nav>
+
+  <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 20px; right: 20px; bottom: 96px; z-index: 50; padding: 14px 16px; border-radius: 14px; background: #0F1F1A; color: #FFFFFF; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 10px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ED18A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{toast}}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { open: 0, phone: '', phoneError: '', toast: '' }; }
+  say(m) { this.setState({ toast: m }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2400); }
+  renderVals() {
+    const F = [
+      ['How do I pay?', 'Pay your pro by cash, card or transfer after the job, or pay by card in the app. You are only charged when the work is done.'],
+      ['Can I reschedule or cancel?', 'Yes — free up to 2 hours before your arrival window. Open My booking with your code and choose Reschedule or Cancel.'],
+      ['What if the job costs more?', 'Your pro confirms the final price before starting. Nothing extra is done without your OK. Parts are billed at cost.'],
+      ['Who are the pros?', 'Independent tradespeople who pass our ID and skills checks before their first job.'],
+      ['Is my booking private?', 'Only your booking code plus the last 4 digits of your phone number open your booking.']
+    ];
+    const st = this.state;
+    return {
+      faqs: F.map(([q, a], i) => ({ q, a, open: st.open === i, rot: st.open === i ? 'rotate(180deg)' : 'none', toggle: () => this.setState({ open: st.open === i ? -1 : i }) })),
+      phone: st.phone, phoneError: st.phoneError, toast: st.toast,
+      onPhone: (e) => this.setState({ phone: e.target.value, phoneError: '' }),
+      resend: (e) => {
+        e.preventDefault();
+        const digits = st.phone.replace(/\D/g, '');
+        if (digits.length < 10) { this.setState({ phoneError: 'Enter the full phone number you booked with.' }); return; }
+        this.setState({ phone: '' });
+        this.say('Code re-sent to •••• ' + digits.slice(-4));
+      },
+      call: () => this.say('Calling Handdyman support…'),
+      chat: () => this.say('Opening WhatsApp chat…'),
+      email: () => this.say('Opening email to support…')
+    };
+  }
+}
+</script>
+</body>
+</html>

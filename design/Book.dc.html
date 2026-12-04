@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Handdyman · Book</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B3B2C;text-decoration:none}a:hover{color:#11573F}
+.hd-scroll::-webkit-scrollbar{display:none}
+.hd-in::placeholder{color:#7A8A84}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; display: flex; flex-direction: column; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0F1F1A; overflow: hidden">
+
+  <header style="display: flex; align-items: center; gap: 14px; padding: 18px 20px 10px">
+    <a href="Service.dc.html" aria-label="Back" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 13px; border: 1.5px solid #E3E8E6; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+    </a>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 12px; font-weight: 600; color: #4D5E58">Step 2 of 2 · Plumbing</span>
+      <span style="font-size: 18px; font-weight: 800">When &amp; where?</span>
+    </div>
+  </header>
+  <div style="display: flex; gap: 6px; padding: 0 20px 12px">
+    <span style="flex: 1; height: 4px; border-radius: 2px; background: #2ED18A"></span>
+    <span style="flex: 1; height: 4px; border-radius: 2px; background: #2ED18A"></span>
+  </div>
+
+  <div class="hd-scroll" style="flex: 1; overflow-y: auto; padding: 4px 20px 24px; display: flex; flex-direction: column; gap: 22px">
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 800">Pick a day</h2>
+      <div class="hd-scroll" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px">
+        <sc-for list="{{days}}" as="d" hint-placeholder-count="6">
+          <button onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="flex: 0 0 62px; height: 74px; border-radius: 16px; border: 1.5px solid {{d.border}}; background: {{d.bg}}; color: {{d.fg}}; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer">
+            <span style="font-size: 12px; font-weight: 600">{{d.dow}}</span>
+            <span style="font-size: 20px; font-weight: 800">{{d.num}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 800">Arrival window</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{slots}}" as="s" hint-placeholder-count="4">
+          <button onClick="{{s.pick}}" aria-pressed="{{s.on}}" disabled="{{s.full}}" style="height: 50px; border-radius: 14px; border: 1.5px solid {{s.border}}; background: {{s.bg}}; color: {{s.fg}}; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px">{{s.label}}<span style="font-size: 11px; font-weight: 600">{{s.note}}</span></button>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 800">Address</h2>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #4D5E58">Street &amp; building
+        <input class="hd-in" value="{{f.street}}" onChange="{{on.street}}" placeholder="e.g. 14 Admiralty Way, Block B" style="height: 50px; box-sizing: border-box; padding: 0 14px; border-radius: 13px; border: 1.5px solid #E3E8E6; background: #F8FAF9; font: inherit; font-size: 15px; font-weight: 500; color: #0F1F1A">
+      </label>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #4D5E58">Apt / floor
+          <input class="hd-in" placeholder="Apt 302" style="height: 50px; box-sizing: border-box; padding: 0 14px; border-radius: 13px; border: 1.5px solid #E3E8E6; background: #F8FAF9; font: inherit; font-size: 15px; font-weight: 500; color: #0F1F1A; min-width: 0">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #4D5E58">Area
+          <input class="hd-in" value="{{f.area}}" onChange="{{on.area}}" placeholder="e.g. Lekki" style="height: 50px; box-sizing: border-box; padding: 0 14px; border-radius: 13px; border: 1.5px solid #E3E8E6; background: #F8FAF9; font: inherit; font-size: 15px; font-weight: 500; color: #0F1F1A; min-width: 0">
+        </label>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 800">Your details</h2>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #4D5E58">Name
+        <input class="hd-in" value="{{f.name}}" onChange="{{on.name}}" placeholder="So the pro knows who to ask for" style="height: 50px; box-sizing: border-box; padding: 0 14px; border-radius: 13px; border: 1.5px solid #E3E8E6; background: #F8FAF9; font: inherit; font-size: 15px; font-weight: 500; color: #0F1F1A">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #4D5E58">Phone number
+        <input class="hd-in" type="tel" value="{{f.phone}}" onChange="{{on.phone}}" placeholder="+234 800 000 0000" style="height: 50px; box-sizing: border-box; padding: 0 14px; border-radius: 13px; border: 1.5px solid #E3E8E6; background: #F8FAF9; font: inherit; font-size: 15px; font-weight: 500; color: #0F1F1A">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #4D5E58">Notes for the pro (optional)
+        <textarea class="hd-in" rows="2" placeholder="e.g. leak under the kitchen sink, parking at the back" style="box-sizing: border-box; padding: 12px 14px; border-radius: 13px; border: 1.5px solid #E3E8E6; background: #F8FAF9; font: inherit; font-size: 15px; font-weight: 500; color: #0F1F1A; resize: none"></textarea>
+      </label>
+      <div style="display: flex; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #E2F7EC">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E7A4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
+        <span style="font-size: 13px; line-height: 1.45; color: #0B3B2C">We’ll text your <strong>booking code</strong> and arrival updates to this number.</span>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 800">Payment</h2>
+      <sc-for list="{{pays}}" as="p" hint-placeholder-count="2">
+        <button onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; border: 1.5px solid {{p.border}}; background: {{p.bg}}; font: inherit; text-align: left; cursor: pointer; color: #0F1F1A">
+          <span style="width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; border: {{p.ring}}; flex-shrink: 0"></span>
+          <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px">{{p.label}}</strong><span style="font-size: 12px; color: #4D5E58">{{p.sub}}</span></span>
+        </button>
+      </sc-for>
+    </section>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 20px 24px; border-top: 1px solid #E8ECEA; background: #FFFFFF">
+    <div style="display: flex; justify-content: space-between; font-size: 13px; color: #4D5E58"><span>{{summary}}</span><strong style="color: #0F1F1A">from {{price}}</strong></div>
+    <sc-if value="{{err}}" hint-placeholder-val="{{ false }}">
+      <span role="alert" style="font-size: 13px; font-weight: 600; color: #B3361F">{{err}}</span>
+    </sc-if>
+    <sc-if value="{{valid}}" hint-placeholder-val="{{ false }}">
+      <a href="Confirm.dc.html" style="height: 54px; border-radius: 15px; background: #0B3B2C; color: #FFFFFF; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px">Confirm booking
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ED18A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+      </a>
+    </sc-if>
+    <sc-if value="{{invalid}}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{check}}" style="height: 54px; border-radius: 15px; border: none; background: #0B3B2C; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer">Confirm booking
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ED18A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+      </button>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"currency":{"editor":"text","default":"₦"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { day: 1, slot: 'b', pay: 'after', f: { street: '', area: '', name: '', phone: '' }, err: '' }; }
+  renderVals() {
+    const cur = this.props.currency ?? '₦';
+    const st = this.state;
+    const D = [['Today', 7], ['Tue', 8], ['Wed', 9], ['Thu', 10], ['Fri', 11], ['Sat', 12], ['Sun', 13]];
+    const days = D.map(([dow, num], i) => {
+      const on = st.day === i;
+      return { dow, num, on, border: on ? '#0B3B2C' : '#E3E8E6', bg: on ? '#0B3B2C' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0F1F1A', pick: () => this.setState({ day: i }) };
+    });
+    const S = [['a', '8 – 10 am', false], ['b', '10 – 12 pm', false], ['c', '12 – 2 pm', true], ['d', '2 – 4 pm', false], ['e', '4 – 6 pm', false], ['f', '6 – 8 pm', false]];
+    const slots = S.map(([id, label, full]) => {
+      const on = st.slot === id;
+      return {
+        label, full, note: full ? 'Full' : '', on,
+        border: on ? '#11573F' : '#E3E8E6', bg: full ? '#F3F5F4' : (on ? '#E2F7EC' : '#FFFFFF'), fg: full ? '#7A8A84' : '#0F1F1A',
+        pick: () => { if (!full) this.setState({ slot: id }); }
+      };
+    });
+    const P = [['after', 'Pay after the job', 'Cash or card to your pro'], ['now', 'Pay in app', 'Card — charged when the job is done']];
+    const pays = P.map(([id, label, sub]) => {
+      const on = st.pay === id;
+      return { label, sub, on, border: on ? '#11573F' : '#E3E8E6', bg: on ? '#F0FAF5' : '#FFFFFF', ring: on ? '6px solid #11573F' : '2px solid #B9C6C1', pick: () => this.setState({ pay: id }) };
+    });
+    const day = D[st.day];
+    const slot = S.find((s) => s[0] === st.slot);
+    const f = st.f;
+    const missing = [];
+    if (!f.street.trim()) missing.push('street');
+    if (!f.area.trim()) missing.push('area');
+    if (!f.name.trim()) missing.push('name');
+    if (f.phone.replace(/\D/g, '').length < 10) missing.push('phone number');
+    const set = (k) => (e) => this.setState({ f: { ...st.f, [k]: e.target.value }, err: '' });
+    return {
+      f, on: { street: set('street'), area: set('area'), name: set('name'), phone: set('phone') },
+      valid: missing.length === 0, invalid: missing.length > 0, err: st.err,
+      check: () => this.setState({ err: 'Please add your ' + missing.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' }),
+      days, slots, pays, summary: 'Leak repair · ' + day[0] + ' ' + day[1] + ' Dec, ' + slot[1], price: cur + '15,000' };
+  }
+}
+</script>
+</body>
+</html>

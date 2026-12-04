@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Handdyman · Service details</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B3B2C;text-decoration:none}a:hover{color:#11573F}
+.hd-scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; display: flex; flex-direction: column; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0F1F1A; overflow: hidden; position: relative">
+
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 10px">
+    <a href="Main.dc.html" aria-label="Back" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 13px; border: 1.5px solid #E3E8E6; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+    </a>
+    <span style="font-size: 17px; font-weight: 800">{{svc.label}}</span>
+    <button onClick="{{share}}" aria-label="Share" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 13px; border: 1.5px solid #E3E8E6; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"></path></svg>
+    </button>
+  </header>
+
+  <div class="hd-scroll" role="tablist" aria-label="Choose a service" style="display: flex; gap: 8px; overflow-x: auto; padding: 2px 20px 12px; flex-shrink: 0">
+    <sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+      <button role="tab" aria-selected="{{c.on}}" onClick="{{c.pick}}" style="flex-shrink: 0; height: 38px; padding: 0 14px; border-radius: 999px; border: 1.5px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{c.label}}</button>
+    </sc-for>
+  </div>
+
+  <div class="hd-scroll" style="flex: 1; overflow-y: auto; padding: 4px 20px 24px; display: flex; flex-direction: column; gap: 18px">
+    <div style="height: 150px; border-radius: 22px; background: {{svc.bg}}; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; flex-shrink: 0">
+      <div style="display: flex; flex-direction: column; gap: 8px; max-width: 200px">
+        <span style="align-self: flex-start; padding: 4px 10px; border-radius: 8px; background: #2ED18A; color: #0B3B2C; font-size: 11px; font-weight: 800">Same-day slots</span>
+        <strong style="font-size: 21px; line-height: 1.2; letter-spacing: -0.3px; color: #0F1F1A">{{svc.tag}}</strong>
+      </div>
+      <div style="width: 96px; height: 96px; border-radius: 28px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="{{svc.fg}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{svc.d}}"></path></svg>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px; border-radius: 14px; background: #F3F5F4; text-align: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#11573F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+        <span style="font-size: 12px; font-weight: 700">Vetted pros</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px; border-radius: 14px; background: #F3F5F4; text-align: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#11573F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.41l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" r="1"></circle></svg>
+        <span style="font-size: 12px; font-weight: 700">Upfront prices</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px; border-radius: 14px; background: #F3F5F4; text-align: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#11573F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
+        <span style="font-size: 12px; font-weight: 700">Pay after job</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 19px; font-weight: 800">What do you need?</h2>
+      <span style="font-size: 13px; color: #4D5E58; margin-top: -4px">Pick one or more. Your pro confirms the final price before starting.</span>
+      <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+        <button onClick="{{o.toggle}}" aria-pressed="{{o.on}}" style="display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 16px; border: 1.5px solid {{o.border}}; background: {{o.bg}}; font: inherit; text-align: left; cursor: pointer; color: #0F1F1A">
+          <div style="width: 26px; height: 26px; flex-shrink: 0; box-sizing: border-box; border-radius: 8px; border: 2px solid {{o.boxBorder}}; background: {{o.boxBg}}; display: flex; align-items: center; justify-content: center">
+            <sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+            </sc-if>
+          </div>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+            <strong style="font-size: 15px">{{o.label}}</strong>
+            <span style="font-size: 12px; color: #4D5E58">{{o.sub}}</span>
+          </div>
+          <span style="font-size: 14px; font-weight: 800; white-space: nowrap">{{o.price}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; gap: 12px; padding: 14px; border-radius: 16px; background: #FFF6E6">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A55D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+      <span style="font-size: 13px; line-height: 1.45; color: #5C3A00">Parts are billed separately at cost. You can cancel free up to 2 hours before your slot.</span>
+    </div>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 14px; padding: 14px 20px 24px; border-top: 1px solid #E8ECEA; background: #FFFFFF">
+    <div style="display: flex; flex-direction: column">
+      <span style="font-size: 12px; color: #4D5E58">{{countLabel}}</span>
+      <strong style="font-size: 19px; font-weight: 800">{{total}}</strong>
+    </div>
+    <sc-if value="{{hasPick}}" hint-placeholder-val="{{ true }}">
+      <a href="Book.dc.html" style="flex: 1; height: 54px; border-radius: 15px; background: #0B3B2C; color: #FFFFFF; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px">Choose a time
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ED18A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+      </a>
+    </sc-if>
+    <sc-if value="{{noPick}}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{needPick}}" style="flex: 1; height: 54px; border-radius: 15px; border: none; background: #CFD9D5; color: #34433E; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Pick a job first</button>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 20px; right: 20px; bottom: 104px; z-index: 50; padding: 14px 16px; border-radius: 14px; background: #0F1F1A; color: #FFFFFF; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 10px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ED18A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{toast}}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"currency":{"editor":"text","default":"₦"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { svc: 'plumbing', sel: { leak: true }, toast: '' }; }
+  say(m) { this.setState({ toast: m }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2200); }
+  renderVals() {
+    const cur = this.props.currency ?? '₦';
+    const fmt = (n) => cur + n.toLocaleString('en-NG');
+    const S = {
+      plumbing: { label: 'Plumbing', bg: '#E5EEFF', fg: '#2453C4', tag: 'Leaks, taps, drains & heaters', d: 'M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z',
+        jobs: [['leak', 'Leak repair', 'Taps, pipes, under-sink', 15000], ['tap', 'Tap or mixer install', 'Kitchen or bathroom', 12000], ['toilet', 'Toilet repair', 'Flush, cistern, seal', 18000], ['drain', 'Drain unblocking', 'Sink, shower, floor drain', 14000], ['heater', 'Water heater service', 'Check, descale, fix', 25000]] },
+      electrical: { label: 'Electrical', bg: '#FFF1DB', fg: '#A55D00', tag: 'Sockets, lights, breakers & fans', d: 'M13 2 3 14h9l-1 8 10-12h-9l1-8z',
+        jobs: [['socket', 'Socket repair', 'Dead or sparking sockets', 10000], ['light', 'Light fitting', 'Ceiling, wall or outdoor', 12000], ['fan', 'Ceiling fan install', 'Mount and wire', 15000], ['breaker', 'Breaker / fuse fault', 'Trips and outages', 18000]] },
+      ac: { label: 'AC repair', bg: '#E5EEFF', fg: '#2453C4', tag: 'Service, gas top-up & faults', d: 'M2 12h20 M12 2v20 m20 16-4-4 4-4 m4 8 4 4-4 4 m16 4-4 4-4-4 m8 20 4-4 4 4',
+        jobs: [['service', 'AC service', 'Clean filters and coils', 15000], ['gas', 'Gas top-up', 'Recharge refrigerant', 25000], ['leakac', 'Water leak fix', 'Drain line and tray', 18000], ['install', 'AC installation', 'Split unit, per unit', 45000]] },
+      painting: { label: 'Painting', bg: '#EEEAFF', fg: '#5A3FF0', tag: 'Touch-ups or whole rooms', d: 'M4 2h12a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M18 5h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-8a2 2 0 0 0-2 2v2 M9 15h2a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z',
+        jobs: [['wall', 'One wall', 'Up to 4 m wide', 35000], ['room', 'One room', 'Walls only', 80000], ['touch', 'Touch-ups', 'Marks and patches', 20000]] },
+      carpentry: { label: 'Carpentry', bg: '#FFE7E2', fg: '#C2412D', tag: 'Doors, shelves & cabinets', d: 'm15 12-8.5 8.5a2.12 2.12 0 0 1-3-3L12 9 M17.64 15 22 10.64 m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91',
+        jobs: [['door', 'Door repair', 'Hinges, handles, alignment', 15000], ['shelf', 'Shelf install', 'Per shelf', 10000], ['cabinet', 'Cabinet fix', 'Doors, drawers, runners', 18000]] },
+      appliance: { label: 'Appliances', bg: '#E2F7EC', fg: '#0E7A4B', tag: 'Washers, fridges & cookers', d: 'M5 2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M12 18a5 5 0 1 0 0-10 5 5 0 0 0 0 10z M7 6h.01 M10 6h.01',
+        jobs: [['washer', 'Washing machine', 'Not draining or spinning', 15000], ['fridge', 'Fridge / freezer', 'Not cooling', 18000], ['cooker', 'Cooker / oven', 'Burners and ignition', 12000]] }
+    };
+    const st = this.state;
+    const svc = S[st.svc];
+    let total = 0, n = 0;
+    const options = svc.jobs.map(([id, label, sub, price]) => {
+      const on = !!st.sel[id];
+      if (on) { total += price; n += 1; }
+      return {
+        label, sub, on, price: 'from ' + fmt(price),
+        border: on ? '#11573F' : '#E3E8E6', bg: on ? '#F0FAF5' : '#FFFFFF',
+        boxBorder: on ? '#11573F' : '#B9C6C1', boxBg: on ? '#11573F' : '#FFFFFF',
+        toggle: () => this.setState({ sel: { ...st.sel, [id]: !on } })
+      };
+    });
+    const chips = Object.keys(S).map((k) => {
+      const on = st.svc === k;
+      return { label: S[k].label, on, border: on ? '#0B3B2C' : '#E3E8E6', bg: on ? '#0B3B2C' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0F1F1A', pick: () => this.setState({ svc: k, sel: {} }) };
+    });
+    return {
+      svc, chips, options, toast: st.toast,
+      hasPick: n > 0, noPick: n === 0,
+      total: n ? 'from ' + fmt(total) : cur + '0',
+      countLabel: n + (n === 1 ? ' job selected' : ' jobs selected'),
+      share: () => this.say(svc.label + ' link copied — share it anywhere'),
+      needPick: () => this.say('Tap at least one job above')
+    };
+  }
+}
+</script>
+</body>
+</html>

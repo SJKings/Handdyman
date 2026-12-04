@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Handdyman · Track booking</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B3B2C;text-decoration:none}a:hover{color:#11573F}
+.hd-scroll::-webkit-scrollbar{display:none}
+.hd-in::placeholder{color:#7A8A84}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; display: flex; flex-direction: column; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0F1F1A; overflow: hidden; position: relative">
+
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 12px">
+    <a href="Main.dc.html" aria-label="Back" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 13px; border: 1.5px solid #E3E8E6; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+    </a>
+    <span style="font-size: 17px; font-weight: 800">My booking</span>
+    <a href="Help.dc.html" aria-label="Help" style="width: 46px; height: 46px; box-sizing: border-box; border-radius: 13px; border: 1.5px solid #E3E8E6; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"></path></svg>
+    </a>
+  </header>
+
+  <div class="hd-scroll" style="flex: 1; overflow-y: auto; padding: 4px 20px 24px; display: flex; flex-direction: column; gap: 18px">
+
+    <form onSubmit="{{find}}" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 18px; background: #F3F5F4">
+      <div style="display: flex; gap: 8px">
+        <label style="flex: 3; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #4D5E58">Booking code
+          <input class="hd-in" value="{{code}}" onChange="{{onCode}}" placeholder="HD-XXXXX" style="height: 48px; box-sizing: border-box; padding: 0 12px; border-radius: 12px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 16px; font-weight: 800; letter-spacing: 1.5px; color: #0F1F1A; min-width: 0; text-transform: uppercase">
+        </label>
+        <label style="flex: 2; display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #4D5E58">Phone, last 4
+          <input class="hd-in" value="{{last4}}" onChange="{{onLast4}}" inputmode="numeric" maxlength="4" placeholder="0000" style="height: 48px; box-sizing: border-box; padding: 0 12px; border-radius: 12px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 16px; font-weight: 800; letter-spacing: 3px; color: #0F1F1A; min-width: 0">
+        </label>
+      </div>
+      <button type="submit" style="height: 46px; border-radius: 12px; border: none; background: #0B3B2C; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Find my booking</button>
+      <sc-if value="{{err}}" hint-placeholder-val="{{ false }}">
+        <span role="alert" style="font-size: 12px; font-weight: 600; color: #B3361F">{{err}}</span>
+      </sc-if>
+      <span style="font-size: 12px; color: #4D5E58">Try HD-7K3Q9 with 4821.</span>
+    </form>
+
+    <sc-if value="{{found}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <strong style="font-size: 18px">Plumbing · Leak repair</strong>
+            <span style="font-size: 13px; color: #4D5E58">{{when}}</span>
+          </div>
+          <span style="padding: 6px 10px; border-radius: 999px; background: {{pillBg}}; color: {{pillFg}}; font-size: 12px; font-weight: 800; white-space: nowrap">{{pill}}</span>
+        </div>
+
+        <sc-if value="{{active}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 18px">
+            <div style="display: flex; flex-direction: column; padding: 4px 0">
+              <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+                <div style="display: flex; gap: 14px">
+                  <div style="display: flex; flex-direction: column; align-items: center; width: 26px">
+                    <div style="width: 26px; height: 26px; box-sizing: border-box; border-radius: 50%; background: {{s.dot}}; border: {{s.ring}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+                      <sc-if value="{{s.done}}" hint-placeholder-val="{{ true }}">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B3B2C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </sc-if>
+                    </div>
+                    <sc-if value="{{s.line}}" hint-placeholder-val="{{ true }}">
+                      <div style="width: 2px; flex: 1; min-height: 22px; background: {{s.lineColor}}"></div>
+                    </sc-if>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 18px">
+                    <strong style="font-size: 14px; color: {{s.title}}">{{s.label}}</strong>
+                    <span style="font-size: 12px; color: #4D5E58">{{s.sub}}</span>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 18px; border: 1.5px solid #E8ECEA">
+              <div style="width: 50px; height: 50px; border-radius: 50%; background: #5A3FF0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; flex-shrink: 0">YA</div>
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+                <strong style="font-size: 15px">Yusuf A.</strong>
+                <span style="font-size: 12px; color: #4D5E58">Your plumber · ID-checked</span>
+              </div>
+              <button onClick="{{call}}" aria-label="Call your pro" style="width: 46px; height: 46px; border-radius: 13px; border: none; background: #E2F7EC; display: flex; align-items: center; justify-content: center; cursor: pointer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E7A4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </button>
+              <button onClick="{{message}}" aria-label="Message your pro" style="width: 46px; height: 46px; border-radius: 13px; border: none; background: #E2F7EC; display: flex; align-items: center; justify-content: center; cursor: pointer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E7A4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
+              </button>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{cancelled}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 18px; background: #FFF4F1">
+            <strong style="font-size: 16px; color: #8A2A17">This booking is cancelled</strong>
+            <span style="font-size: 13px; line-height: 1.5; color: #6B2A1D">No charge was made. Your pro has been told.</span>
+            <a href="Main.dc.html" style="height: 48px; border-radius: 13px; background: #0B3B2C; color: #FFFFFF; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center">Book again</a>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{notFound}}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 28px 16px; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center">
+        <strong style="font-size: 16px">No booking to show</strong>
+        <span style="font-size: 13px; color: #4D5E58">Check the code in your text message, or ask us to resend it.</span>
+        <a href="Help.dc.html" style="font-size: 14px; font-weight: 700; color: #11573F; padding: 8px">Resend my code →</a>
+      </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{showActions}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; gap: 10px; padding: 12px 20px 24px; border-top: 1px solid #E8ECEA">
+      <button onClick="{{openResched}}" style="flex: 1; height: 52px; border-radius: 15px; border: 1.5px solid #CFD9D5; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; color: #0F1F1A; cursor: pointer">Reschedule</button>
+      <button onClick="{{openCancel}}" style="flex: 1; height: 52px; border-radius: 15px; border: 1.5px solid #F3C6BD; background: #FFF4F1; font: inherit; font-size: 15px; font-weight: 700; color: #B3361F; cursor: pointer">Cancel booking</button>
+    </div>
+  </sc-if>
+
+  <!-- RESCHEDULE SHEET -->
+  <sc-if value="{{resched}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column">
+      <button onClick="{{closeSheet}}" aria-label="Close" style="flex: 1; border: none; background: rgba(15,31,26,.5); cursor: pointer"></button>
+      <div role="dialog" aria-label="Reschedule" style="background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 14px">
+        <strong style="font-size: 19px; font-weight: 800">Pick a new time</strong>
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{days}}" as="d" hint-placeholder-count="6">
+            <button onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="height: 62px; border-radius: 13px; border: 1.5px solid {{d.border}}; background: {{d.bg}}; color: {{d.fg}}; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer">
+              <span style="font-size: 11px; font-weight: 600">{{d.dow}}</span><span style="font-size: 17px; font-weight: 800">{{d.num}}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{slots}}" as="s" hint-placeholder-count="6">
+            <button onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="height: 44px; border-radius: 12px; border: 1.5px solid {{s.border}}; background: {{s.bg}}; font: inherit; font-size: 13px; font-weight: 700; color: #0F1F1A; cursor: pointer">{{s.label}}</button>
+          </sc-for>
+        </div>
+        <button onClick="{{saveResched}}" style="height: 52px; border-radius: 15px; border: none; background: #0B3B2C; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Save new time</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- CANCEL DIALOG -->
+  <sc-if value="{{cancelOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 40; background: rgba(15,31,26,.5); display: flex; align-items: center; justify-content: center; padding: 24px">
+      <div role="alertdialog" aria-label="Cancel booking" style="width: 100%; background: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+        <strong style="font-size: 19px; font-weight: 800">Cancel this booking?</strong>
+        <span style="font-size: 14px; line-height: 1.5; color: #4D5E58">It's free — your slot is more than 2 hours away. Yusuf will be told right away.</span>
+        <div style="display: flex; gap: 8px; margin-top: 6px">
+          <button onClick="{{closeSheet}}" style="flex: 1; height: 50px; border-radius: 14px; border: 1.5px solid #CFD9D5; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; color: #0F1F1A; cursor: pointer">Keep it</button>
+          <button onClick="{{doCancel}}" style="flex: 1; height: 50px; border-radius: 14px; border: none; background: #B3361F; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Yes, cancel</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 20px; right: 20px; bottom: 100px; z-index: 50; padding: 14px 16px; border-radius: 14px; background: #0F1F1A; color: #FFFFFF; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 10px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ED18A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{toast}}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { code: 'HD-7K3Q9', last4: '4821', found: true, err: '', status: 'onway', day: 1, slot: 1, pDay: 1, pSlot: 1, sheet: '', toast: '' };
+  }
+  say(m) { this.setState({ toast: m }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2200); }
+  renderVals() {
+    const st = this.state;
+    const D = [['Mon', 7], ['Tue', 8], ['Wed', 9], ['Thu', 10], ['Fri', 11], ['Sat', 12]];
+    const S = ['8 – 10 am', '10 – 12 pm', '12 – 2 pm', '2 – 4 pm', '4 – 6 pm', '6 – 8 pm'];
+    const when = D[st.day][0] + ' ' + D[st.day][1] + ' Dec · ' + S[st.slot];
+    const moved = st.day !== 1 || st.slot !== 1;
+    const raw = moved
+      ? [['Booking received', 'Mon 7 Dec, 6:42 pm', 'done'], ['Rescheduled', 'New time: ' + when, 'done'], ['Pro assigned', 'Yusuf A. confirmed the new time', 'now'], ['Job done', 'Pay after the job, then rate your pro', 'next']]
+      : [['Booking received', 'Mon 7 Dec, 6:42 pm', 'done'], ['Pro assigned', 'Yusuf A. accepted your job', 'done'], ['On the way', 'Arriving around 10:25 am', 'now'], ['Job done', 'Pay after the job, then rate your pro', 'next']];
+    const steps = raw.map(([label, sub, s], i) => ({
+      label, sub, done: s === 'done', line: i < raw.length - 1,
+      dot: s === 'done' ? '#2ED18A' : '#FFFFFF',
+      ring: s === 'now' ? '7px solid #F5A524' : (s === 'done' ? 'none' : '2px solid #CFD9D5'),
+      lineColor: s === 'done' ? '#2ED18A' : '#E3E8E6', title: s === 'next' ? '#5F6F69' : '#0F1F1A'
+    }));
+    const cancelled = st.status === 'cancelled';
+    const pill = cancelled ? 'Cancelled' : (moved ? 'Rescheduled' : 'On the way');
+    return {
+      code: st.code, last4: st.last4, err: st.err, toast: st.toast,
+      onCode: (e) => this.setState({ code: e.target.value, err: '' }),
+      onLast4: (e) => this.setState({ last4: e.target.value.replace(/\D/g, '').slice(0, 4), err: '' }),
+      find: (e) => {
+        e.preventDefault();
+        const ok = st.code.trim().toUpperCase().replace(/^HD-?/, 'HD-') === 'HD-7K3Q9' && st.last4 === '4821';
+        this.setState(ok ? { found: true, err: '' } : { found: false, err: 'We couldn’t find a booking with that code and number.' });
+      },
+      found: st.found, notFound: !st.found,
+      when, steps, pill,
+      pillBg: cancelled ? '#FFE7E2' : (moved ? '#E5EEFF' : '#FFF1DB'), pillFg: cancelled ? '#8A2A17' : (moved ? '#1F48B0' : '#7A4300'),
+      active: !cancelled, cancelled, showActions: st.found && !cancelled,
+      call: () => this.say('Calling Yusuf A.…'), message: () => this.say('Opening chat with Yusuf A.…'),
+      resched: st.sheet === 'resched', cancelOpen: st.sheet === 'cancel',
+      openResched: () => this.setState({ sheet: 'resched', pDay: st.day, pSlot: st.slot }),
+      openCancel: () => this.setState({ sheet: 'cancel' }),
+      closeSheet: () => this.setState({ sheet: '' }),
+      days: D.map(([dow, num], i) => { const on = st.pDay === i; return { dow, num, on, border: on ? '#0B3B2C' : '#E3E8E6', bg: on ? '#0B3B2C' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0F1F1A', pick: () => this.setState({ pDay: i }) }; }),
+      slots: S.map((label, i) => { const on = st.pSlot === i; return { label, on, border: on ? '#11573F' : '#E3E8E6', bg: on ? '#E2F7EC' : '#FFFFFF', pick: () => this.setState({ pSlot: i }) }; }),
+      saveResched: () => { this.setState({ day: st.pDay, slot: st.pSlot, sheet: '' }); this.say('Moved to ' + D[st.pDay][0] + ' ' + D[st.pDay][1] + ' Dec, ' + S[st.pSlot]); },
+      doCancel: () => { this.setState({ status: 'cancelled', sheet: '' }); this.say('Booking cancelled — no charge'); }
+    };
+  }
+}
+</script>
+</body>
+</html>

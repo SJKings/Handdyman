@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Handdyman",
+    "slug": "handdyman",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ng.handdyman.app",
+      "buildNumber": "1"
+    },
+    "android": {
+      "package": "ng.handdyman.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#2ED18A",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 1
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "scheme": "handdyman",
+    "backgroundColor": "#0B3B2C",
+    "extra": {
+      "apiUrl": "https://handdyman.vercel.app"
+    },
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B3B2C"
+    }
+  }
+}

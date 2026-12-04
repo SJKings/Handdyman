@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Handdyman Admin · Bookings</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C9E6DA;text-decoration:none}a:hover{color:#FFFFFF}
+.hd-in::placeholder{color:#7A8A84}
+.ad-cards{display:none}.ad-backdrop{display:none}.ad-close{display:none}.ad-live-dot{display:none}
+@media (max-width:820px){
+.ad-side{max-width:none!important;flex-basis:100%!important;padding:14px 16px 10px!important;gap:12px!important}
+.ad-nav{flex-direction:row!important;overflow-x:auto;gap:6px!important;margin:0 -16px;padding:0 16px 4px}
+.ad-nav a,.ad-nav button{flex-shrink:0;padding:10px 12px!important;white-space:nowrap}
+.ad-live{display:none!important}
+.ad-live-dot{display:flex!important}
+.ad-main{padding:18px 16px 32px!important;gap:16px!important}
+.ad-h1{font-size:24px!important}
+.ad-tools{width:100%}
+.ad-search{min-width:0!important;flex:1 1 100%}
+.ad-addbtn{flex:1 1 100%;justify-content:center}
+.ad-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.ad-stat{padding:14px!important}
+.ad-stat strong{font-size:26px!important}
+.ad-tabs{flex-wrap:nowrap!important;overflow-x:auto;margin:0 -16px;padding:0 16px 2px}
+.ad-tabs button{flex-shrink:0}
+.ad-table{display:none!important}
+.ad-cards{display:flex!important}
+.ad-detail{display:none!important}
+.ad-detail.open{display:flex!important;position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow-y:auto;border-radius:24px 24px 0 0!important;z-index:20;box-shadow:0 -12px 40px rgba(11,59,44,.25)}
+.ad-backdrop.open{display:block!important;position:fixed;inset:0;background:rgba(15,31,26,.45);z-index:10}
+.ad-close{display:flex!important}
+}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 1000px; box-sizing: border-box; position: relative; background: #F3F5F4; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0F1F1A; display: flex; flex-wrap: wrap">
+
+  <aside class="ad-side" style="flex: 1 1 220px; max-width: 248px; box-sizing: border-box; background: #0B3B2C; color: #FFFFFF; padding: 24px 16px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+      <span style="width: 36px; height: 36px; border-radius: 11px; background: #2ED18A; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B3B2C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+      </span>
+      <span style="display: flex; flex-direction: column; line-height: 1.1"><strong style="font-size: 18px; font-weight: 800">Handdyman</strong><span style="font-size: 12px; color: #A9CBBE">Admin</span></span>
+      <span class="ad-live-dot" style="margin-left: auto; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: #11573F; font-size: 12px; font-weight: 700; color: #C9E6DA"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2ED18A"></span>Live</span>
+    </div>
+    <nav class="ad-nav" aria-label="Admin" style="display: flex; flex-direction: column; gap: 4px">
+      <button onClick="{{nav.bookings.go}}" aria-current="{{nav.bookings.cur}}" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: none; background: {{nav.bookings.bg}}; color: {{nav.bookings.fg}}; font: inherit; font-size: 14px; font-weight: {{nav.bookings.fw}}; text-align: left; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2M13 17v2M13 11v2"></path></svg>Bookings<span style="margin-left: auto; padding: 2px 8px; border-radius: 999px; background: #2ED18A; color: #0B3B2C; font-size: 12px; font-weight: 800">{{newCount}}</span></button>
+      <button onClick="{{nav.schedule.go}}" aria-current="{{nav.schedule.cur}}" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: none; background: {{nav.schedule.bg}}; color: {{nav.schedule.fg}}; font: inherit; font-size: 14px; font-weight: {{nav.schedule.fw}}; text-align: left; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Schedule</button>
+      <button onClick="{{nav.pros.go}}" aria-current="{{nav.pros.cur}}" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: none; background: {{nav.pros.bg}}; color: {{nav.pros.fg}}; font: inherit; font-size: 14px; font-weight: {{nav.pros.fw}}; text-align: left; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Pros</button>
+      <button onClick="{{nav.services.go}}" aria-current="{{nav.services.cur}}" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: none; background: {{nav.services.bg}}; color: {{nav.services.fg}}; font: inherit; font-size: 14px; font-weight: {{nav.services.fw}}; text-align: left; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg>Services &amp; prices</button>
+      <button onClick="{{nav.offers.go}}" aria-current="{{nav.offers.cur}}" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: none; background: {{nav.offers.bg}}; color: {{nav.offers.fg}}; font: inherit; font-size: 14px; font-weight: {{nav.offers.fw}}; text-align: left; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.41l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" r="1"></circle></svg>Offers &amp; codes</button>
+      <button onClick="{{nav.settings.go}}" aria-current="{{nav.settings.cur}}" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: none; background: {{nav.settings.bg}}; color: {{nav.settings.fg}}; font: inherit; font-size: 14px; font-weight: {{nav.settings.fw}}; text-align: left; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>Settings</button>
+    </nav>
+    <div class="ad-live" style="margin-top: auto; padding: 14px; border-radius: 14px; background: #11573F; display: flex; flex-direction: column; gap: 6px">
+      <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700"><span style="width: 9px; height: 9px; border-radius: 50%; background: #2ED18A"></span>Receiving bookings</span>
+      <span style="font-size: 12px; line-height: 1.4; color: #A9CBBE">App and website bookings arrive here instantly.</span>
+    </div>
+  </aside>
+
+  <main class="ad-main" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <h1 class="ad-h1" style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.5px">{{viewTitle}}</h1>
+        <span style="font-size: 14px; color: #4D5E58">Tuesday, 8 December</span>
+      </div>
+      <sc-if value="{{isBookings}}" hint-placeholder-val="{{ true }}">
+      <div class="ad-tools" style="display: flex; gap: 10px; flex-wrap: wrap">
+        <label class="ad-search" style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E3E8E6; min-width: 280px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4D5E58" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search bookings</span>
+          <input class="hd-in" value="{{q}}" onChange="{{onSearch}}" placeholder="Search code, name or phone" style="flex: 1; border: none; background: transparent; font: inherit; font-size: 14px; outline: none; color: #0F1F1A">
+        </label>
+        <button class="ad-addbtn" onClick="{{togglePhoneIn}}" aria-expanded="{{phoneIn}}" style="height: 46px; padding: 0 18px; border-radius: 12px; border: none; background: #0B3B2C; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ED18A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Phone-in booking</button>
+      </div>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{showPhoneIn}}" hint-placeholder-val="{{ false }}">
+      <form onSubmit="{{addBooking}}" aria-label="New phone-in booking" style="display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 20px; background: #FFFFFF; border: 1.5px solid #11573F">
+        <strong style="font-size: 17px">New phone-in booking</strong>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px">
+          <input value="{{nb.name}}" onChange="{{onNb.name}}" aria-label="Customer name" placeholder="Customer name" style="height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 11px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 14px; color: #0F1F1A; min-width: 0">
+          <input value="{{nb.phone}}" onChange="{{onNb.phone}}" type="tel" aria-label="Phone" placeholder="Phone number" style="height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 11px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 14px; color: #0F1F1A; min-width: 0">
+          <select value="{{nb.service}}" onChange="{{onNb.service}}" aria-label="Service" style="height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 11px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 14px; color: #0F1F1A; min-width: 0">
+            <sc-for list="{{svcNames}}" as="o" hint-placeholder-count="12"><option value="{{o}}">{{o}}</option></sc-for>
+          </select>
+          <select value="{{nb.slot}}" onChange="{{onNb.slot}}" aria-label="Arrival window" style="height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 11px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 14px; color: #0F1F1A; min-width: 0">
+            <sc-for list="{{slotNames}}" as="o" hint-placeholder-count="6"><option value="{{o}}">{{o}}</option></sc-for>
+          </select>
+          <input value="{{nb.address}}" onChange="{{onNb.address}}" aria-label="Address" placeholder="Address &amp; area" style="height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 11px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 14px; color: #0F1F1A; min-width: 0">
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+          <button type="submit" style="height: 44px; padding: 0 20px; border-radius: 11px; border: none; background: #0B3B2C; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Create booking &amp; text code</button>
+          <button type="button" onClick="{{togglePhoneIn}}" style="height: 44px; padding: 0 16px; border-radius: 11px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; color: #0F1F1A; cursor: pointer">Close</button>
+          <sc-if value="{{nbErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; font-weight: 600; color: #B3361F">{{nbErr}}</span></sc-if>
+        </div>
+      </form>
+    </sc-if>
+
+    <sc-if value="{{isBookings}}" hint-placeholder-val="{{ true }}">
+
+    <div class="ad-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px">
+      <sc-for list="{{stats}}" as="k" hint-placeholder-count="4">
+        <div class="ad-stat" style="display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 18px; background: #FFFFFF">
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #4D5E58"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{k.dot}}"></span>{{k.label}}</span>
+          <strong style="font-size: 32px; font-weight: 800; letter-spacing: -0.5px">{{k.value}}</strong>
+        </div>
+      </sc-for>
+    </div>
+
+    <div class="ad-tabs" role="tablist" aria-label="Filter bookings" style="display: flex; gap: 8px; flex-wrap: wrap">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
+        <button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{t.label}} · {{t.count}}</button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <div class="ad-table" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border-radius: 20px; overflow-x: auto">
+        <table style="width: 100%; min-width: 720px; border-collapse: collapse; font-size: 14px">
+          <thead>
+            <tr style="text-align: left; color: #4D5E58; font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px">
+              <th style="padding: 16px 18px; font-weight: 700">Code</th>
+              <th style="padding: 16px 12px; font-weight: 700">Customer</th>
+              <th style="padding: 16px 12px; font-weight: 700">Service</th>
+              <th style="padding: 16px 12px; font-weight: 700">Slot</th>
+              <th style="padding: 16px 12px; font-weight: 700">Pro</th>
+              <th style="padding: 16px 18px; font-weight: 700">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+              <tr style="border-top: 1px solid #EEF1F0; background: {{r.rowBg}}">
+                <td style="padding: 14px 18px"><button onClick="{{r.pick}}" style="border: none; background: none; padding: 0; font: inherit; font-weight: 800; letter-spacing: 0.8px; color: #0B3B2C; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{r.code}}</button></td>
+                <td style="padding: 14px 12px"><span style="display: flex; flex-direction: column"><strong style="font-weight: 700">{{r.name}}</strong><span style="font-size: 12px; color: #4D5E58">{{r.phone}}</span></span></td>
+                <td style="padding: 14px 12px">{{r.service}}</td>
+                <td style="padding: 14px 12px; white-space: nowrap">{{r.slot}}</td>
+                <td style="padding: 14px 12px; color: {{r.proColor}}">{{r.pro}}</td>
+                <td style="padding: 14px 18px"><span style="display: inline-block; padding: 5px 10px; border-radius: 999px; background: {{r.sBg}}; color: {{r.sFg}}; font-size: 12px; font-weight: 800; white-space: nowrap">{{r.sLabel}}</span></td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+        <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 40px; text-align: center; color: #4D5E58; font-size: 14px">{{emptyText}}</div>
+        </sc-if>
+      </div>
+
+      <div class="ad-cards" style="flex: 1 1 100%; min-width: 0; flex-direction: column; gap: 10px">
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+          <button onClick="{{r.pick}}" style="display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 16px; border: 1.5px solid {{r.cardBorder}}; background: #FFFFFF; font: inherit; text-align: left; color: #0F1F1A; cursor: pointer">
+            <span style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%">
+              <strong style="font-size: 16px; font-weight: 800; letter-spacing: 1px; color: #0B3B2C">{{r.code}}</strong>
+              <span style="padding: 4px 10px; border-radius: 999px; background: {{r.sBg}}; color: {{r.sFg}}; font-size: 12px; font-weight: 800; white-space: nowrap">{{r.sLabel}}</span>
+            </span>
+            <span style="font-size: 14px"><strong style="font-weight: 700">{{r.name}}</strong> · {{r.service}}</span>
+            <span style="display: flex; align-items: center; gap: 14px; font-size: 13px; color: #4D5E58">
+              <span style="display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4D5E58" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>{{r.slot}}</span>
+              <span style="color: {{r.proColor}}; font-weight: 600">{{r.pro}}</span>
+            </span>
+          </button>
+        </sc-for>
+        <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 32px; border-radius: 16px; background: #FFFFFF; text-align: center; color: #4D5E58; font-size: 14px">{{emptyText}}</div>
+        </sc-if>
+      </div>
+
+      <div class="ad-backdrop {{detailOpen}}" aria-hidden="true" onClick="{{closeSheet}}"></div>
+      <section class="ad-detail {{detailOpen}}" aria-label="Booking details" style="flex: 1 1 320px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #4D5E58">Booking</span>
+            <strong style="font-size: 26px; font-weight: 800; letter-spacing: 2px; color: #0B3B2C">{{sel.code}}</strong>
+          </div>
+          <span style="display: flex; align-items: center; gap: 8px">
+            <span style="padding: 6px 12px; border-radius: 999px; background: {{sel.sBg}}; color: {{sel.sFg}}; font-size: 12px; font-weight: 800">{{sel.sLabel}}</span>
+            <button class="ad-close" onClick="{{closeSheet}}" aria-label="Close details" style="width: 40px; height: 40px; border-radius: 12px; border: none; background: #F3F5F4; align-items: center; justify-content: center; cursor: pointer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F1F1A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+            </button>
+          </span>
+        </div>
+        <span style="font-size: 12px; color: #4D5E58; margin-top: -10px">Received {{sel.received}} · via {{sel.source}}</span>
+
+        <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 14px; background: #F3F5F4; font-size: 14px">
+          <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #4D5E58">Customer</span><strong style="text-align: right">{{sel.name}}</strong></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #4D5E58">Phone</span><button onClick="{{callCust}}" style="border: none; background: none; padding: 0; font: inherit; font-weight: 700; color: #11573F; text-decoration: underline; cursor: pointer">{{sel.phone}}</button></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #4D5E58">Service</span><strong style="text-align: right">{{sel.service}}</strong></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #4D5E58">Slot</span><strong style="text-align: right">{{sel.slot}}</strong></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #4D5E58">Address</span><strong style="text-align: right">{{sel.address}}</strong></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #4D5E58">Payment</span><strong style="text-align: right">{{sel.pay}}</strong></div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 12px; font-weight: 700; color: #4D5E58">Customer note</span>
+          <span style="font-size: 14px; line-height: 1.5; padding: 12px 14px; border-radius: 12px; background: #FFF6E6; color: #5C3A00">{{sel.note}}</span>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 12px; font-weight: 700; color: #4D5E58">Assign a pro</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <sc-for list="{{pros}}" as="p" hint-placeholder-count="3">
+              <button onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 6px; border-radius: 999px; border: 1.5px solid {{p.border}}; background: {{p.bg}}; font: inherit; font-size: 13px; font-weight: 700; color: #0F1F1A; cursor: pointer">
+                <span style="width: 28px; height: 28px; border-radius: 50%; background: {{p.color}}; color: #FFFFFF; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{p.ini}}</span>{{p.name}}</button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+          <button onClick="{{next}}" style="grid-column: span 2; height: 48px; border-radius: 13px; border: none; background: #0B3B2C; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{nextLabel}}</button>
+          <button onClick="{{textCust}}" style="height: 44px; border-radius: 13px; border: 1.5px solid #CFD9D5; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 700; color: #0F1F1A; cursor: pointer">Text customer</button>
+          <button onClick="{{cancel}}" style="height: 44px; border-radius: 13px; border: 1.5px solid #F3C6BD; background: #FFF4F1; font: inherit; font-size: 13px; font-weight: 700; color: #B3361F; cursor: pointer">Cancel booking</button>
+        </div>
+      </section>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{isSchedule}}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+        <sc-for list="{{lanes}}" as="ln" hint-placeholder-count="4">
+          <div style="padding: 18px; border-radius: 18px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+            <span style="display: flex; align-items: center; gap: 10px"><span style="width: 34px; height: 34px; border-radius: 50%; background: {{ln.color}}; color: #FFFFFF; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{ln.ini}}</span><strong style="font-size: 15px">{{ln.name}}</strong><span style="margin-left: auto; font-size: 12px; color: #4D5E58">{{ln.count}}</span></span>
+            <sc-for list="{{ln.jobs}}" as="j" hint-placeholder-count="2">
+              <button onClick="{{j.open}}" style="display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 12px; border: none; border-left: 4px solid {{j.dot}}; background: #F3F5F4; font: inherit; text-align: left; color: #0F1F1A; cursor: pointer"><strong style="font-size: 13px">{{j.slot}} · {{j.code}}</strong><span style="font-size: 12px; color: #4D5E58">{{j.service}} · {{j.name}}</span></button>
+            </sc-for>
+            <sc-if value="{{ln.none}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #4D5E58">Nothing booked.</span></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isPros}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{proList}}" as="p" hint-placeholder-count="4">
+          <div style="padding: 18px; border-radius: 18px; background: #FFFFFF; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+            <span style="width: 44px; height: 44px; border-radius: 50%; background: {{p.color}}; color: #FFFFFF; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{p.ini}}</span>
+            <span style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">{{p.name}}</strong><span style="font-size: 13px; color: #4D5E58">{{p.trade}} · {{p.area}} · ★ {{p.rating}} · {{p.jobs}} jobs today</span></span>
+            <button onClick="{{p.toggle}}" aria-pressed="{{p.on}}" style="height: 40px; padding: 0 14px; border-radius: 11px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; border: none; background: {{p.bg}}; color: {{p.fg}}">{{p.state}}</button>
+            <button onClick="{{p.call}}" style="height: 40px; padding: 0 14px; border-radius: 11px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; border: 1.5px solid #E3E8E6; background: #FFFFFF; color: #0F1F1A">Call</button>
+          </div>
+        </sc-for>
+        <form onSubmit="{{addPro}}" style="padding: 18px; border-radius: 18px; background: #FFFFFF; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+          <strong style="font-size: 14px; flex: 1 1 100%">Add a pro</strong>
+          <input value="{{np.name}}" onChange="{{onNp.name}}" aria-label="Pro name" placeholder="Name" style="height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 11px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 14px; color: #0F1F1A; min-width: 0; flex: 1 1 160px">
+          <input value="{{np.trade}}" onChange="{{onNp.trade}}" aria-label="Trade" placeholder="Trade, e.g. Electrical" style="height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 11px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 14px; color: #0F1F1A; min-width: 0; flex: 1 1 160px">
+          <input value="{{np.area}}" onChange="{{onNp.area}}" aria-label="Area" placeholder="Area, e.g. Yaba" style="height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 11px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 14px; color: #0F1F1A; min-width: 0; flex: 1 1 140px">
+          <button type="submit" style="height: 40px; padding: 0 14px; border-radius: 11px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; height: 44px; border: none; background: #0B3B2C; color: #FFFFFF">Add pro</button>
+        </form>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isServices}}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 18px; border-radius: 18px; background: #FFFFFF; display: flex; flex-direction: column; gap: 0">
+        <sc-for list="{{svcRows}}" as="v" hint-placeholder-count="12">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 0; border-bottom: 1px solid #EEF1F0">
+            <strong style="flex: 1 1 160px; font-size: 14px; color: {{v.fg}}">{{v.name}}</strong>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #4D5E58">from ₦<input value="{{v.price}}" onChange="{{v.setPrice}}" inputmode="numeric" aria-label="{{v.name}} starting price" style="height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 11px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 14px; color: #0F1F1A; min-width: 0; width: 110px; font-weight: 700"></label>
+            <button onClick="{{v.toggle}}" aria-pressed="{{v.on}}" style="height: 40px; padding: 0 14px; border-radius: 11px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; width: 96px; border: none; background: {{v.bg}}; color: {{v.tfg}}">{{v.state}}</button>
+          </div>
+        </sc-for>
+        <div style="display: flex; justify-content: flex-end; padding-top: 14px"><button onClick="{{savePrices}}" style="height: 40px; padding: 0 14px; border-radius: 11px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; height: 44px; border: none; background: #0B3B2C; color: #FFFFFF">Save prices</button></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isOffers}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{offerRows}}" as="o" hint-placeholder-count="3">
+          <div style="padding: 18px; border-radius: 18px; background: #FFFFFF; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+            <strong style="padding: 8px 12px; border-radius: 10px; background: #EEEAFF; color: #4A2FD6; font-size: 14px; letter-spacing: 1px">{{o.code}}</strong>
+            <span style="flex: 1 1 160px; font-size: 14px; color: #4D5E58">{{o.desc}} · used {{o.used}} times</span>
+            <button onClick="{{o.toggle}}" aria-pressed="{{o.on}}" style="height: 40px; padding: 0 14px; border-radius: 11px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; border: none; background: {{o.bg}}; color: {{o.fg}}">{{o.state}}</button>
+            <button onClick="{{o.remove}}" style="height: 40px; padding: 0 14px; border-radius: 11px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; border: 1.5px solid #F3C6BD; background: #FFF4F1; color: #B3361F">Delete</button>
+          </div>
+        </sc-for>
+        <form onSubmit="{{addOffer}}" style="padding: 18px; border-radius: 18px; background: #FFFFFF; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+          <strong style="font-size: 14px; flex: 1 1 100%">New offer code</strong>
+          <input value="{{no.code}}" onChange="{{onNo.code}}" aria-label="Code" placeholder="CODE" style="height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 11px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 14px; color: #0F1F1A; min-width: 0; flex: 1 1 120px; text-transform: uppercase; font-weight: 700">
+          <input value="{{no.desc}}" onChange="{{onNo.desc}}" aria-label="What it gives" placeholder="e.g. ₦2,000 off cleaning" style="height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 11px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 14px; color: #0F1F1A; min-width: 0; flex: 2 1 200px">
+          <button type="submit" style="height: 40px; padding: 0 14px; border-radius: 11px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; height: 44px; border: none; background: #0B3B2C; color: #FFFFFF">Create code</button>
+        </form>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isSettings}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
+        <div style="padding: 18px; border-radius: 18px; background: #FFFFFF; display: flex; flex-direction: column; gap: 4px">
+          <sc-for list="{{toggles}}" as="t" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 14px; padding: 10px 0">
+              <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px">{{t.label}}</strong><span style="font-size: 13px; color: #4D5E58">{{t.sub}}</span></span>
+              <button role="switch" aria-checked="{{t.on}}" aria-label="{{t.label}}" onClick="{{t.flip}}" style="width: 52px; height: 30px; flex-shrink: 0; border-radius: 999px; border: none; background: {{t.track}}; padding: 3px; display: flex; justify-content: {{t.side}}; cursor: pointer"><span style="width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF"></span></button>
+            </div>
+          </sc-for>
+        </div>
+        <div style="padding: 18px; border-radius: 18px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+          <strong style="font-size: 14px">Service areas</strong>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{areaChips}}" as="a" hint-placeholder-count="8">
+              <button onClick="{{a.flip}}" aria-pressed="{{a.on}}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid {{a.border}}; background: {{a.bg}}; color: {{a.fg}}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{a.name}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="padding: 18px; border-radius: 18px; background: #FFFFFF; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
+          <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: #4D5E58">Support phone
+            <input value="{{supportPhone}}" onChange="{{onSupport}}" type="tel" style="height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 11px; border: 1.5px solid #E3E8E6; background: #FFFFFF; font: inherit; font-size: 14px; color: #0F1F1A; min-width: 0">
+          </label>
+          <button onClick="{{saveSettings}}" style="height: 40px; padding: 0 14px; border-radius: 11px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; height: 44px; border: none; background: #0B3B2C; color: #FFFFFF">Save settings</button>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+
+  <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 40; padding: 14px 18px; border-radius: 14px; background: #0F1F1A; color: #FFFFFF; font-size: 14px; font-weight: 600; white-space: nowrap">{{toast}}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"openSheet":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = {
+      filter: 'all', selected: 'HD-7K3Q9', sheet: !!p.openSheet, view: 'bookings', q: '', toast: '', phoneIn: false, nbErr: '', seq: 0,
+      nb: { name: '', phone: '', service: 'Plumbing', slot: '10 – 12 pm', address: '' },
+      proOff: {}, extraPros: [], np: { name: '', trade: '', area: '' },
+      prices: { Plumbing: '12000', Electrical: '10000', Carpentry: '10000', Painting: '20000', 'AC repair': '15000', Appliances: '12000', 'Furniture assembly': '10000', 'Deep cleaning': '25000', 'Pest control': '18000', 'Moving help': '30000', Gardening: '12000', Locksmith: '10000' },
+      svcOff: { Gardening: true },
+      offers: [{ code: 'FIRST10', desc: '10% off your first booking', used: 214, on: true }, { code: 'HOME5K', desc: '₦5,000 off a deep clean', used: 63, on: true }, { code: 'ACFRIDAY', desc: 'Free AC gas check with any AC service', used: 31, on: false }],
+      no: { code: '', desc: '' },
+      set: { accept: true, sms: true, auto: false }, areasOn: { Lekki: true, Ikeja: true, 'Victoria Island': true, Yaba: true, Surulere: true, Ajah: false, Wuse: true, Maitama: false }, supportPhone: '+234 800 426 3394',
+      bookings: [
+        { code: 'HD-9PL2M', name: 'Sara K.', phone: '+234 •• ••• 1190', service: 'Electrical · Socket repair', slot: '8 – 10 am', pro: '', status: 'new', address: '22 Cedar Ave, Apt 4', pay: 'Pay after job', note: 'Two sockets in the kitchen stopped working.', received: '7:58 am', source: 'App' },
+        { code: 'HD-3TX8B', name: 'Omar H.', phone: '+234 •• ••• 5503', service: 'AC repair · Service', slot: '12 – 2 pm', pro: '', status: 'new', address: '5 Harbour Road, Villa 12', pay: 'Paid in app', note: 'Bedroom unit leaking water.', received: '8:14 am', source: 'Website' },
+        { code: 'HD-7K3Q9', name: 'Lina M.', phone: '+234 •• ••• 4821', service: 'Plumbing · Leak repair', slot: '10 – 12 pm', pro: 'yusuf', status: 'onway', address: '14 Palm Street, Apt 302, Block B', pay: 'Pay after job', note: 'Leak under the kitchen sink, parking at the back.', received: 'Mon 6:42 pm', source: 'App' },
+        { code: 'HD-2RW5C', name: 'David P.', phone: '+234 •• ••• 7734', service: 'Furniture assembly', slot: '10 – 12 pm', pro: 'amara', status: 'assigned', address: '90 Lake View, Floor 6', pay: 'Pay after job', note: 'One wardrobe and a desk, boxes in the hallway.', received: 'Mon 4:10 pm', source: 'App' },
+        { code: 'HD-6NB1Q', name: 'Fatima Z.', phone: '+234 •• ••• 2268', service: 'Painting · One room', slot: '8 – 10 am', pro: 'chen', status: 'assigned', address: '3 Olive Lane', pay: 'Paid in app', note: 'Light grey, paint already bought.', received: 'Sun 11:05 am', source: 'Website' },
+        { code: 'HD-4JD7V', name: 'Marco R.', phone: '+234 •• ••• 9047', service: 'Pest control', slot: '2 – 4 pm', pro: '', status: 'new', address: '41 Garden Court', pay: 'Pay after job', note: 'Ants in the kitchen and balcony.', received: '8:31 am', source: 'App' },
+        { code: 'HD-8CQ3K', name: 'Aisha N.', phone: '+234 •• ••• 3315', service: 'Appliances · Washer', slot: '8 – 10 am', pro: 'yusuf', status: 'done', address: '7 Sunrise Blvd, Apt 11', pay: 'Paid · card', note: 'Washer not draining.', received: 'Mon 9:20 am', source: 'App' },
+        { code: 'HD-5HM9T', name: 'Tom B.', phone: '+234 •• ••• 6602', service: 'Locksmith · Lock change', slot: '4 – 6 pm', pro: '', status: 'cancelled', address: '18 Station Road', pay: 'Pay after job', note: 'Customer cancelled via booking code.', received: 'Mon 2:45 pm', source: 'Website' }
+      ]
+    };
+  }
+  say(m) { this.setState({ toast: m }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2200); }
+  extra(PROS, ST) {
+    const st = this.state;
+    const V = [['bookings', 'Bookings'], ['schedule', 'Schedule · today'], ['pros', 'Pros'], ['services', 'Services & prices'], ['offers', 'Offers & codes'], ['settings', 'Settings']];
+    const nav = {};
+    V.forEach(([k]) => { const on = st.view === k; nav[k] = { cur: on ? 'page' : 'false', bg: on ? '#11573F' : 'transparent', fg: on ? '#FFFFFF' : '#C9E6DA', fw: on ? 700 : 600, go: () => this.setState({ view: k, sheet: false }) }; });
+    const SVC = Object.keys(st.prices);
+    const SLOTS = ['8 – 10 am', '10 – 12 pm', '12 – 2 pm', '2 – 4 pm', '4 – 6 pm', '6 – 8 pm'];
+    const setNb = (k) => (e) => this.setState({ nb: { ...st.nb, [k]: e.target.value }, nbErr: '' });
+    const allPros = { ...PROS }; st.extraPros.forEach((p) => { allPros[p.id] = p; });
+    const META = { yusuf: ['Plumbing & appliances', 'Lekki', '4.9'], amara: ['Assembly & carpentry', 'Ikeja', '4.8'], chen: ['Painting', 'Victoria Island', '4.7'] };
+    const today = st.bookings.filter((b) => b.status !== 'cancelled');
+    const lane = (id, name, ini, color) => { const jobs = today.filter((b) => (b.pro || '') === id).sort((a, b) => SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot)).map((b) => ({ code: b.code, slot: b.slot, service: b.service, name: b.name, dot: ST[b.status].dot, open: () => this.setState({ view: 'bookings', filter: 'all', selected: b.code, sheet: true }) })); return { name, ini, color, jobs, none: jobs.length === 0, count: jobs.length + (jobs.length === 1 ? ' job' : ' jobs') }; };
+    const setNp = (k) => (e) => this.setState({ np: { ...st.np, [k]: e.target.value } });
+    const setNo = (k) => (e) => this.setState({ no: { ...st.no, [k]: k === 'code' ? e.target.value.toUpperCase().replace(/\s/g, '') : e.target.value } });
+    const TG = [['accept', 'Accept new bookings', 'Turn off to pause bookings from the app and website'], ['sms', 'Text the booking code to customers', 'Sent by SMS the moment a booking is made'], ['auto', 'Auto-assign the nearest pro', 'Otherwise new bookings wait for you to assign']];
+    return {
+      nav, viewTitle: V.find((v) => v[0] === st.view)[1],
+      isBookings: st.view === 'bookings', isSchedule: st.view === 'schedule', isPros: st.view === 'pros', isServices: st.view === 'services', isOffers: st.view === 'offers', isSettings: st.view === 'settings',
+      toast: st.toast, q: st.q, onSearch: (e) => this.setState({ q: e.target.value }),
+      phoneIn: st.phoneIn, showPhoneIn: st.phoneIn && st.view === 'bookings', togglePhoneIn: () => this.setState({ phoneIn: !st.phoneIn, nbErr: '' }),
+      nb: st.nb, nbErr: st.nbErr, svcNames: SVC, slotNames: SLOTS,
+      onNb: { name: setNb('name'), phone: setNb('phone'), service: setNb('service'), slot: setNb('slot'), address: setNb('address') },
+      addBooking: (e) => {
+        e.preventDefault(); const n = st.nb; const d = n.phone.replace(/\D/g, '');
+        if (!n.name.trim() || d.length < 10 || !n.address.trim()) { this.setState({ nbErr: 'Add the name, a full phone number and the address.' }); return; }
+        const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let code = 'HD-'; const seed = d + n.name + st.seq; for (let i = 0; i < 5; i++) code += A[(seed.charCodeAt(i % seed.length) * (i + 7) + st.seq * 13 + i * 5) % A.length];
+        const b = { code, name: n.name.trim(), phone: '+234 •• ••• ' + d.slice(-4), service: n.service, slot: n.slot, pro: '', status: 'new', address: n.address.trim(), pay: 'Pay after job', note: 'Booked by phone.', received: 'Just now', source: 'Phone' };
+        this.setState({ bookings: [b, ...st.bookings], selected: code, filter: 'all', phoneIn: false, seq: st.seq + 1, nb: { name: '', phone: '', service: n.service, slot: n.slot, address: '' } });
+        this.say(code + ' created · code texted to •••• ' + d.slice(-4));
+      },
+      callCust: () => this.say('Calling customer…'),
+      textCust: () => this.say('Text sent: “Your pro is confirmed for your booking.”'),
+      lanes: [...Object.keys(allPros).map((id) => lane(id, allPros[id].name, allPros[id].ini, allPros[id].color)), lane('', 'Unassigned', '?', '#9AA8A3')],
+      proList: Object.keys(allPros).map((id) => { const off = !!st.proOff[id]; const m = META[id] || [allPros[id].trade, allPros[id].area, 'New']; return { ...allPros[id], trade: m[0], area: m[1], rating: m[2], jobs: today.filter((b) => b.pro === id).length, on: !off, state: off ? 'Off today' : 'Available', bg: off ? '#EEF1F0' : '#E2F7EC', fg: off ? '#4D5E58' : '#0B6B41', toggle: () => this.setState({ proOff: { ...st.proOff, [id]: !off } }), call: () => this.say('Calling ' + allPros[id].name + '…') }; }),
+      np: st.np, onNp: { name: setNp('name'), trade: setNp('trade'), area: setNp('area') },
+      addPro: (e) => { e.preventDefault(); const n = st.np; if (!n.name.trim() || !n.trade.trim()) { this.say('Add a name and a trade'); return; } const ini = n.name.trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase(); this.setState({ extraPros: [...st.extraPros, { id: 'p' + Date.now(), name: n.name.trim(), ini, color: '#2453C4', trade: n.trade.trim(), area: n.area.trim() || 'Lagos' }], np: { name: '', trade: '', area: '' } }); this.say(n.name.trim() + ' added as a pro'); },
+      svcRows: SVC.map((name) => { const off = !!st.svcOff[name]; return { name, price: st.prices[name], on: !off, state: off ? 'Hidden' : 'Live', bg: off ? '#EEF1F0' : '#E2F7EC', tfg: off ? '#4D5E58' : '#0B6B41', fg: off ? '#7A8A84' : '#0F1F1A', setPrice: (e) => this.setState({ prices: { ...st.prices, [name]: e.target.value.replace(/\D/g, '') } }), toggle: () => this.setState({ svcOff: { ...st.svcOff, [name]: !off } }) }; }),
+      savePrices: () => this.say('Prices saved · live in the app and website'),
+      offerRows: st.offers.map((o, i) => ({ ...o, state: o.on ? 'Active' : 'Paused', bg: o.on ? '#E2F7EC' : '#EEF1F0', fg: o.on ? '#0B6B41' : '#4D5E58', toggle: () => this.setState({ offers: st.offers.map((x, j) => (j === i ? { ...x, on: !x.on } : x)) }), remove: () => { this.setState({ offers: st.offers.filter((_, j) => j !== i) }); this.say(o.code + ' deleted'); } })),
+      no: st.no, onNo: { code: setNo('code'), desc: setNo('desc') },
+      addOffer: (e) => { e.preventDefault(); const n = st.no; if (n.code.length < 4 || !n.desc.trim()) { this.say('Add a code (4+ letters) and what it gives'); return; } if (st.offers.some((o) => o.code === n.code)) { this.say(n.code + ' already exists'); return; } this.setState({ offers: [...st.offers, { code: n.code, desc: n.desc.trim(), used: 0, on: true }], no: { code: '', desc: '' } }); this.say(n.code + ' created'); },
+      toggles: TG.map(([k, label, sub]) => { const on = !!st.set[k]; return { label, sub, on, track: on ? '#11573F' : '#C9D3CF', side: on ? 'flex-end' : 'flex-start', flip: () => this.setState({ set: { ...st.set, [k]: !on } }) }; }),
+      areaChips: Object.keys(st.areasOn).map((name) => { const on = st.areasOn[name]; return { name, on, border: on ? '#0B3B2C' : '#D9E0DD', bg: on ? '#0B3B2C' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0F1F1A', flip: () => this.setState({ areasOn: { ...st.areasOn, [name]: !on } }) }; }),
+      supportPhone: st.supportPhone, onSupport: (e) => this.setState({ supportPhone: e.target.value }),
+      saveSettings: () => this.say('Settings saved')
+    };
+  }
+  renderVals() {
+    const ST = {
+      new: { label: 'New', bg: '#EEEAFF', fg: '#4A2FD6', dot: '#5A3FF0' },
+      assigned: { label: 'Assigned', bg: '#E5EEFF', fg: '#1F48B0', dot: '#2453C4' },
+      onway: { label: 'On the way', bg: '#FFF1DB', fg: '#7A4300', dot: '#F5A524' },
+      done: { label: 'Done', bg: '#E2F7EC', fg: '#0B6B41', dot: '#2ED18A' },
+      cancelled: { label: 'Cancelled', bg: '#EEF1F0', fg: '#4D5E58', dot: '#9AA8A3' }
+    };
+    const PROS = { yusuf: { name: 'Yusuf A.', ini: 'YA', color: '#5A3FF0' }, amara: { name: 'Amara O.', ini: 'AO', color: '#11573F' }, chen: { name: 'Chen L.', ini: 'CL', color: '#C2412D' } };
+    const { bookings, filter, selected } = this.state;
+    const update = (code, patch) => this.setState({ bookings: bookings.map((b) => (b.code === code ? { ...b, ...patch } : b)) });
+    const count = (s) => bookings.filter((b) => b.status === s).length;
+
+    const tabsDef = [['all', 'All'], ['new', 'New'], ['assigned', 'Assigned'], ['onway', 'On the way'], ['done', 'Done'], ['cancelled', 'Cancelled']];
+    const tabs = tabsDef.map(([id, label]) => {
+      const on = filter === id;
+      return { label, on, count: id === 'all' ? bookings.length : count(id), border: on ? '#0B3B2C' : '#D9E0DD', bg: on ? '#0B3B2C' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0F1F1A', pick: () => this.setState({ filter: id }) };
+    });
+
+    const qq = this.state.q.trim().toLowerCase(); const qd = qq.replace(/\D/g, '');
+    const list = bookings.filter((b) => (filter === 'all' || b.status === filter) && (!qq || b.code.toLowerCase().includes(qq) || b.name.toLowerCase().includes(qq) || (qd.length > 0 && b.phone.replace(/\D/g, '').includes(qd))));
+    const rows = list.map((b) => ({
+      ...b, pro: b.pro ? PROS[b.pro].name : 'Unassigned', proColor: b.pro ? '#0F1F1A' : '#B3361F',
+      sLabel: ST[b.status].label, sBg: ST[b.status].bg, sFg: ST[b.status].fg,
+      rowBg: b.code === selected ? '#F0FAF5' : '#FFFFFF',
+      cardBorder: b.code === selected ? '#11573F' : '#E3E8E6',
+      pick: () => this.setState({ selected: b.code, sheet: true })
+    }));
+
+    const s = bookings.find((b) => b.code === selected) || bookings[0];
+    const sel = { ...s, sLabel: ST[s.status].label, sBg: ST[s.status].bg, sFg: ST[s.status].fg };
+    const pros = Object.keys(PROS).map((id) => {
+      const on = s.pro === id;
+      return { ...PROS[id], on, border: on ? '#11573F' : '#E3E8E6', bg: on ? '#E2F7EC' : '#FFFFFF', pick: () => update(s.code, { pro: id, status: s.status === 'new' ? 'assigned' : s.status }) };
+    });
+    const flow = { new: ['assigned', 'Accept & assign pro'], assigned: ['onway', 'Mark pro on the way'], onway: ['done', 'Mark job done'], done: [null, 'Job completed'], cancelled: [null, 'Booking cancelled'] };
+    const [nx, nextLabel] = flow[s.status];
+
+    return {
+      tabs, rows, sel, pros, nextLabel, empty: rows.length === 0, emptyText: qq ? 'No bookings match “' + this.state.q.trim() + '”.' : 'No bookings with this status.',
+      detailOpen: this.state.sheet ? 'open' : '',
+      closeSheet: () => this.setState({ sheet: false }),
+      newCount: count('new'),
+      stats: [
+        { label: 'New — needs a pro', value: count('new'), dot: ST.new.dot },
+        { label: 'Assigned', value: count('assigned'), dot: ST.assigned.dot },
+        { label: 'On the way', value: count('onway'), dot: ST.onway.dot },
+        { label: 'Done today', value: count('done'), dot: ST.done.dot }
+      ],
+      next: () => { if (nx) update(s.code, { status: nx, pro: s.pro || 'yusuf' }); },
+      cancel: () => { update(s.code, { status: 'cancelled' }); this.say(s.code + ' cancelled · customer notified'); },
+      ...this.extra(PROS, ST)
+    };
+  }
+}
+</script>
+</body>
+</html>
