@@ -8,12 +8,12 @@
   var STATUS = { new: 'New', assigned: 'Assigned', onway: 'On the way', done: 'Done', cancelled: 'Cancelled' };
   var FLOW = { new: ['assigned', 'Accept & assign pro'], assigned: ['onway', 'Mark pro on the way'], onway: ['done', 'Mark job done'], done: [null, 'Job completed'], cancelled: [null, 'Booking cancelled'] };
   var VIEWS = [
-    ['bookings', 'Bookings', '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/>'],
-    ['schedule', 'Schedule', '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'],
-    ['pros', 'Pros', '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'],
-    ['services', 'Services & prices', '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'],
-    ['offers', 'Offers & codes', '<path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.41l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/>'],
-    ['settings', 'Settings', '<circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8 7 17M17 7l2.8-2.8"/>']
+    ['bookings', 'Bookings', 'Bookings', '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/>'],
+    ['schedule', 'Schedule', 'Schedule', '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'],
+    ['pros', 'Pros', 'Pros', '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'],
+    ['services', 'Services & prices', 'Prices', '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'],
+    ['offers', 'Offers & codes', 'Offers', '<path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.41l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/>'],
+    ['settings', 'Settings', 'Settings', '<circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8 7 17M17 7l2.8-2.8"/>']
   ];
 
   var S = {
@@ -106,7 +106,7 @@
   function viewShell(inner, title, sub, tools) {
     var nav = VIEWS.map(function (v) {
       var badge = v[0] === 'bookings' && count('new') ? '<span class="count">' + count('new') + '</span>' : (v[0] === 'pros' && S.applications.length ? '<span class="count">' + S.applications.length + '</span>' : '');
-      return '<button data-act="view" data-v="' + v[0] + '"' + (S.view === v[0] ? ' aria-current="page"' : '') + '>' + icon(v[2]) + esc(v[1]) + badge + '</button>';
+      return '<button data-act="view" data-v="' + v[0] + '"' + (S.view === v[0] ? ' aria-current="page"' : '') + '>' + icon(v[3]) + '<span class="full">' + esc(v[1]) + '</span><span class="short">' + esc(v[2]) + '</span>' + badge + '</button>';
     }).join('');
     var demo = S.status.store === 'memory';
     var banners = '';
@@ -143,7 +143,7 @@
     var empty = '<div class="empty">' + (q ? 'No bookings match “' + esc(S.q.trim()) + '”.' : (S.bookings.length ? 'No bookings with this status.' : 'No bookings yet. New app and website bookings appear here.')) + '</div>';
     var rows = list.map(function (b) {
       var p = proById(b.proId);
-      return '<tr class="' + (b.code === S.selected ? 'sel' : '') + '"><td><button class="code-btn" data-act="pick" data-v="' + esc(b.code) + '">' + esc(b.code) + '</button></td>' +
+      return '<tr class="' + (b.code === S.selected ? 'picked' : '') + '"><td><button class="code-btn" data-act="pick" data-v="' + esc(b.code) + '">' + esc(b.code) + '</button></td>' +
         '<td><span class="who"><b>' + esc(b.name) + '</b><small>' + esc(b.phone) + '</small></span></td>' +
         '<td>' + esc(b.serviceLabel) + '<br><small style="color:#4D5E58">' + esc(b.jobs.map(function (j) { return j.label; }).join(', ')) + '</small></td>' +
         '<td style="white-space:nowrap">' + fmtDay(b.day) + '<br><small style="color:#4D5E58">' + esc(b.slot) + '</small></td>' +
@@ -153,7 +153,7 @@
     var table = '<div class="table"><table><thead><tr><th>Code</th><th>Customer</th><th>Service</th><th>When</th><th>Pro</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table>' + (list.length ? '' : empty) + '</div>';
     var cards = '<div class="cards">' + list.map(function (b) {
       var p = proById(b.proId);
-      return '<button class="bcard' + (b.code === S.selected ? ' sel' : '') + '" data-act="pick" data-v="' + esc(b.code) + '"><span class="bcard-top"><b>' + esc(b.code) + '</b>' + badge(b.status) + '</span>' +
+      return '<button class="bcard' + (b.code === S.selected ? ' picked' : '') + '" data-act="pick" data-v="' + esc(b.code) + '"><span class="bcard-top"><b>' + esc(b.code) + '</b>' + badge(b.status) + '</span>' +
         '<span><b>' + esc(b.name) + '</b> · ' + esc(b.serviceLabel) + '</span><small>' + fmtDay(b.day) + ', ' + esc(b.slot) + ' · ' + esc(b.area) + ' · ' + (p ? esc(p.name) : '<span class="unassigned">Unassigned</span>') + '</small></button>';
     }).join('') + (list.length ? '' : empty) + '</div>';
     return viewShell((S.phoneIn ? viewPhoneIn() : '') + stats + tabs + '<div class="split">' + table + cards + viewDetail() + '</div>', 'Bookings', new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), tools);
