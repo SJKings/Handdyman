@@ -129,6 +129,7 @@ export default function BookFlow({ catalog }: { catalog: PublicCatalog }) {
           </div>
           <label className="field">Notes for the pro (optional)<input value={f.notes} onChange={set('notes')} placeholder="e.g. leak under the kitchen sink, parking at the back" /></label>
           <label className="field">Offer code (optional)<input value={f.offerCode} onChange={(e) => { setF({ ...f, offerCode: e.target.value.toUpperCase() }); setErrors({ ...errors, offerCode: undefined }); }} aria-invalid={!!errors.offerCode} placeholder={catalog.offers[0]?.code || 'CODE'} />{errors.offerCode && <em>{errors.offerCode}</em>}</label>
+          <p className="consent">Your name, phone and address are shared only with the pro doing your job. See our <a href="/privacy" target="_blank" rel="noopener">Privacy policy</a>.</p>
         </section>
       </div>
 

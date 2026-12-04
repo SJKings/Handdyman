@@ -1,9 +1,10 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link';
+import { CONTACT } from '@handdyman/shared';
 import { PlayMark } from './Icons';
 
 const PANELS = {
-  privacy: { title: 'Privacy', lines: ['We only ask for what a pro needs to do the job: your name, phone number and address.', 'Your details are shared with the pro assigned to your booking and nobody else. We never sell your data.', 'To delete your details, contact us with your booking code.'] },
   terms: { title: 'Terms', lines: ['Prices shown are starting prices. Your pro confirms the final price before any work begins.', 'Reschedule or cancel free up to 2 hours before your arrival window.', 'Pros are independent tradespeople who have passed our ID and skills checks.'] },
   contact: { title: 'Contact us', lines: [] as string[] }
 };
@@ -13,7 +14,7 @@ export default function Footer({ supportPhone, playUrl }: { supportPhone: string
   const [appMsg, setAppMsg] = useState('');
   const p = panel ? PANELS[panel] : null;
   const lines = panel === 'contact'
-    ? [`Phone & WhatsApp: ${supportPhone} (Mon–Sat, 7am–9pm)`, 'Email: hello@handdyman.ng', 'Have your booking code ready so we can help you faster.']
+    ? [`Phone & WhatsApp: ${supportPhone} (Mon–Sat, 7am–9pm)`, `Email: ${CONTACT.email}`, 'Have your booking code ready so we can help you faster.']
     : p?.lines || [];
 
   return (
@@ -42,9 +43,9 @@ export default function Footer({ supportPhone, playUrl }: { supportPhone: string
         <div className="foot-bar">
           <span>© {new Date().getFullYear()} Handdyman</span>
           <nav aria-label="Footer">
-            <button onClick={() => setPanel('privacy')}>Privacy</button>
+            <Link href="/privacy">Privacy policy</Link>
             <button onClick={() => setPanel('terms')}>Terms</button>
-            <a href="#pros">Become a pro</a>
+            <a href="/#pros">Become a pro</a>
             <button onClick={() => setPanel('contact')}>Contact</button>
           </nav>
         </div>

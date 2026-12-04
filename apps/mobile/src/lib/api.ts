@@ -8,7 +8,7 @@ import {
 export const API_URL: string = (
   process.env.EXPO_PUBLIC_API_URL ||
   (Constants.expoConfig?.extra as { apiUrl?: string } | undefined)?.apiUrl ||
-  'https://handdyman.vercel.app'
+  'https://handdyman.space'
 ).replace(/\/$/, '');
 
 export interface Catalog {

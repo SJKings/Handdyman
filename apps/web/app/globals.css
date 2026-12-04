@@ -220,3 +220,17 @@ input::placeholder, textarea::placeholder { color: #7A8A84; }
   .bar-in { flex-wrap: wrap; }
   .bar-in .btn { flex: 1 1 100%; }
 }
+
+/* privacy policy */
+.legal { background: #fff; }
+.legal-in { max-width: 780px; margin: 0 auto; padding: 56px 24px 88px; display: flex; flex-direction: column; gap: 14px; }
+.legal h1 { margin: 0; font-size: clamp(32px, 4vw, 46px); letter-spacing: -1px; line-height: 1.1; }
+.legal-date { color: var(--muted); font-size: 15px; font-weight: 600; margin: 0 0 8px; }
+.legal section { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; }
+.legal h2 { margin: 0; font-size: 21px; letter-spacing: -.3px; }
+.legal p, .legal li { margin: 0; font-size: 16.5px; line-height: 1.7; color: #33433D; }
+.legal ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.legal-contact { margin-top: 24px; padding: 22px; border-radius: 18px; background: var(--mint-bg, #E2F7EC); display: flex; flex-direction: column; gap: 6px; }
+.legal-contact a { color: var(--green2, #11573F); font-weight: 800; font-size: 18px; word-break: break-all; }
+@media (max-width: 820px) { .legal-in { padding: 36px 20px 64px; } .legal p, .legal li { font-size: 16px; } }
+.consent { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); } .consent a { color: var(--green2); font-weight: 700; }

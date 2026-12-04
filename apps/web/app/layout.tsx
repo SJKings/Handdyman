@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://handdyman.space'),
   title: 'Handdyman — Book a trusted handyman in under a minute',
   description: 'Plumbing, electrical, AC, painting and more across Lagos and Abuja. Upfront prices in Naira, pay after the job, track everything with one booking code.',
   icons: { icon: '/icon.svg' },

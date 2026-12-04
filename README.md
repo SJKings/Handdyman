@@ -42,7 +42,7 @@ To change the password, edit the variable and redeploy: everyone signed in is si
 | Variable | Project | Purpose |
 | --- | --- | --- |
 | `NEXT_PUBLIC_PLAY_URL` | handdyman | Google Play link for the "Get it on Google Play" buttons |
-| `EXPO_PUBLIC_API_URL` | mobile (EAS) | Website URL the app talks to; defaults to `https://handdyman.vercel.app` |
+| `EXPO_PUBLIC_API_URL` | mobile (EAS) | Website URL the app talks to; defaults to `https://handdyman.space` |
 
 ## Public API (served by `apps/web`)
 

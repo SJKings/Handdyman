@@ -4,11 +4,11 @@
     "preview": {
       "distribution": "internal",
       "android": { "buildType": "apk" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://handdyman.vercel.app" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://handdyman.space" }
     },
     "production": {
       "android": { "buildType": "app-bundle" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://handdyman.vercel.app" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://handdyman.space" }
     }
   },
   "submit": { "production": { "android": { "track": "internal" } } }

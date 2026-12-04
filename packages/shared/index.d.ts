@@ -58,3 +58,7 @@ export function formatDay(iso: string): string;
 export function validateBooking(input: Partial<BookingInput> | null | undefined, catalog?: CatalogService[]):
   { ok: boolean; errors: Partial<Record<keyof BookingInput, string>>; value: BookingValue | null };
 export function publicBooking(b: Booking | null, pro?: Pro | null): PublicBooking | null;
+
+export interface LegalSection { title: string; paragraphs?: string[]; bullets?: string[]; after?: string[] }
+export const CONTACT: { email: string; website: string; privacyUrl: string };
+export const PRIVACY: { title: string; updated: string; intro: string[]; sections: LegalSection[] };

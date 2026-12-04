@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
-import { digits } from '@handdyman/shared';
+import { router } from 'expo-router';
+import { CONTACT, digits } from '@handdyman/shared';
 import { Frame } from '../components/Frame';
 import { Banner, Button, Card, Field, H, Icon, P, UI_ICONS } from '../components/ui';
 import { useBooking } from '../lib/booking';
@@ -35,7 +36,7 @@ export default function Help() {
   const contacts = [
     { icon: UI_ICONS.phone, label: 'Call us', sub: catalog.supportPhone, url: `tel:+${support}` },
     { icon: UI_ICONS.chat, label: 'WhatsApp', sub: 'Usually replies in minutes', url: `https://wa.me/${support}` },
-    { icon: UI_ICONS.mail, label: 'Email', sub: 'help@handdyman.ng', url: 'mailto:help@handdyman.ng' }
+    { icon: UI_ICONS.mail, label: 'Email', sub: CONTACT.email, url: `mailto:${CONTACT.email}` }
   ];
 
   return (
@@ -74,6 +75,14 @@ export default function Help() {
               {open === i ? <P size={14}>{a}</P> : null}
             </Pressable>
           ))}
+          <Pressable onPress={() => router.push('/privacy')} style={({ pressed }) => [st.contact, pressed && { opacity: 0.8 }]} accessibilityRole="link">
+            <View style={st.ci}><Icon d={UI_ICONS.shield} size={20} color={C.green2} /></View>
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontWeight: '800', color: C.ink }}>Privacy policy</Text>
+              <P size={12}>What we collect and how we protect it</P>
+            </View>
+            <Icon d={UI_ICONS.chevron} size={18} color={C.muted} />
+          </Pressable>
         </View>
       </View>
     </Frame>

@@ -264,7 +264,10 @@ function publicBooking(b, pro) {
   };
 }
 
+const { CONTACT, PRIVACY } = require('./legal');
+
 module.exports = {
+  CONTACT, PRIVACY,
   BRAND, COLORS, ICONS, SERVICES, AREAS, SLOTS, STATUSES, STATUS_LABELS, PAY,
   DEFAULT_OFFERS, DEFAULT_PROS, DEFAULT_SETTINGS, CODE_ALPHABET,
   generateCode, normalizeCode, digits, formatNaira, serviceById, applyCatalog,

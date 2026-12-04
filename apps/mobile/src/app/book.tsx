@@ -151,6 +151,10 @@ export default function Book() {
               <Icon d={UI_ICONS.shield} size={18} color={C.green2} />
               <P size={13} style={{ flex: 1 }}>You can move or cancel for free up to 2 hours before the visit with your booking code.</P>
             </View>
+            <P size={12}>
+              Your name, phone and address are shared only with the pro doing your job.{' '}
+              <Text style={{ color: C.green2, fontWeight: '800' }} onPress={() => router.push('/privacy')} accessibilityRole="link">Privacy policy</Text>
+            </P>
           </View>
           {L.rail ? <View style={{ flex: 1 }}>{summary}</View> : null}
         </View>

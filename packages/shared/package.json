@@ -10,6 +10,6 @@
     "./store": { "types": "./store.d.ts", "default": "./store.js" },
     "./package.json": "./package.json"
   },
-  "files": ["index.js", "index.d.ts", "store.js", "store.d.ts"],
+  "files": ["index.js", "index.d.ts", "store.js", "store.d.ts", "legal.js"],
   "scripts": { "test": "node test.js" }
 }
