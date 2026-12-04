@@ -32,12 +32,16 @@
     "scheme": "handdyman",
     "backgroundColor": "#0B3B2C",
     "extra": {
-      "apiUrl": "https://handdyman.vercel.app"
+      "apiUrl": "https://handdyman.vercel.app",
+      "eas": {
+        "projectId": "d4d0768a-090e-4ae9-9bdc-fa0b3a36832f"
+      }
     },
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#0B3B2C"
-    }
+    },
+    "owner": "sjkings"
   }
 }
