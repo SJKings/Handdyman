@@ -14,9 +14,19 @@ const {
   generateCode, normalizeCode, digits
 } = require('./index');
 
+/**
+ * Finds the Postgres URL Vercel Storage (Neon) added. Vercel may put a custom prefix on the
+ * names (e.g. STORAGE_DATABASE_URL), so any <PREFIX>_DATABASE_URL / <PREFIX>_POSTGRES_URL counts too.
+ */
 function databaseUrlFromEnv(env) {
   const e = env || process.env;
-  return e.DATABASE_URL || e.POSTGRES_URL || e.POSTGRES_PRISMA_URL || e.NEON_DATABASE_URL || '';
+  for (const k of ['DATABASE_URL', 'POSTGRES_URL', 'POSTGRES_PRISMA_URL', 'NEON_DATABASE_URL']) if (e[k]) return e[k];
+  const keys = Object.keys(e).sort();
+  for (const suffix of ['_DATABASE_URL', '_POSTGRES_URL']) {
+    const k = keys.find((x) => x.endsWith(suffix) && /^postgres(ql)?:\/\//.test(String(e[x] || '')));
+    if (k) return e[k];
+  }
+  return '';
 }
 
 function matchesQuery(b, q) {

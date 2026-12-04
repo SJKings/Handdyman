@@ -5,7 +5,7 @@ import { applyCatalog, SLOTS, upcomingDays, type CatalogService, type Offer, typ
 
 let store: Store | null = null;
 
-/** One store per server instance: Postgres when DATABASE_URL is set (Vercel Storage), else the demo store. */
+/** One store per server instance: Postgres when Vercel Storage (Neon) is connected — DATABASE_URL or a prefixed STORAGE_DATABASE_URL, else the demo store. */
 export function getStore(): Store {
   if (!store) store = createStore({ neon, env: process.env });
   return store;

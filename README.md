@@ -34,7 +34,7 @@ To change the password, edit the variable and redeploy: everyone signed in is si
 ### Connect the database
 
 1. In Vercel go to **Storage → Create Database → Neon (Postgres)** and create it.
-2. **Connect** it to the **handdyman** project *and* the **handdyman-admin** project. Vercel adds `DATABASE_URL` to both.
+2. **Connect** it to the **handdyman** project *and* the **handdyman-admin** project. Vercel adds `DATABASE_URL` (or `STORAGE_DATABASE_URL` if you chose a prefix) to both; either name works.
 3. Redeploy both projects. The "demo data" banner disappears.
 
 ### Other settings
