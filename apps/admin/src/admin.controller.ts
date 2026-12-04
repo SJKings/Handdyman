@@ -147,7 +147,7 @@ export class AdminController {
       acceptBookings: typeof body?.acceptBookings === 'boolean' ? body.acceptBookings : cur.acceptBookings,
       smsCode: typeof body?.smsCode === 'boolean' ? body.smsCode : cur.smsCode,
       autoAssign: typeof body?.autoAssign === 'boolean' ? body.autoAssign : cur.autoAssign,
-      supportPhone: s(body?.supportPhone, 30) || cur.supportPhone,
+      supportPhone: cur.supportPhone,
       areas: areas.length ? areas : cur.areas
     };
     return { settings: await this.store.setKv('settings', next), allAreas: AREAS };

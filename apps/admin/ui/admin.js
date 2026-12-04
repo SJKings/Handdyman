@@ -284,7 +284,6 @@
     }).join('');
     var inner = '<div class="panel">' + sw + '</div>' +
       '<div class="panel"><h2>Service areas</h2><div class="chips">' + areas + '</div></div>' +
-      '<form class="panel" data-form="settings"><h2>Support phone</h2><div class="grid-form"><input class="in" name="supportPhone" type="tel" value="' + esc(st.supportPhone) + '" aria-label="Support phone"><button class="btn" type="submit">Save</button></div></form>' +
       '<div class="panel"><h2>Admin password</h2><p style="margin:0;color:#4D5E58;font-size:14px;line-height:1.6">The password is the <b>ADMIN_PASSWORD</b> environment variable of this project in Vercel. To change it: Vercel → Settings → Environment Variables → edit <b>ADMIN_PASSWORD</b> → Redeploy. Changing it signs everyone out.</p></div>';
     return viewShell(inner, 'Settings', 'Applies to the app and the website');
   }
@@ -431,8 +430,6 @@
       if (code.length < 4) { toast('Use 4 or more letters or numbers'); return; }
       if (S.offers.some(function (o) { return o.code === code; })) { toast(code + ' already exists'); return; }
       api('PUT', '/api/offers', { offers: S.offers.concat([{ code: code, desc: data.desc, on: true }]) }).then(function (o) { S.offers = o; render(); toast(code + ' created'); }).catch(function (e) { toast(e.message); });
-    } else if (kind === 'settings') {
-      api('PUT', '/api/settings', { supportPhone: data.supportPhone }).then(function (r) { S.settings = r.settings; render(); toast('Support phone saved'); }).catch(function (e) { toast(e.message); });
     }
   });
 

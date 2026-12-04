@@ -54,7 +54,7 @@ async function main() {
     r = await fetch(BASE + '/api/offers', { method: 'PUT', headers: A, body: '{"offers":[{"code":"rain-day","desc":"Rainy day 5%","on":true}]}' });
     assert.equal((await r.json())[0].code, 'RAINDAY');
 
-    r = await fetch(BASE + '/api/settings', { method: 'PUT', headers: A, body: '{"autoAssign":true,"supportPhone":"+234 800 000 1111"}' });
+    r = await fetch(BASE + '/api/settings', { method: 'PUT', headers: A, body: '{"autoAssign":true}' });
     assert.equal((await r.json()).settings.autoAssign, true);
 
     r = await fetch(BASE + '/api/auth/logout', { method: 'POST', headers: A });
