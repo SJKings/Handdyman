@@ -35,7 +35,7 @@ export default async function PrivacyPage() {
           </div>
         </div>
       </main>
-      <Footer supportPhone={cat.supportPhone} playUrl={process.env.NEXT_PUBLIC_PLAY_URL || ''} />
+      <Footer playUrl={process.env.NEXT_PUBLIC_PLAY_URL || ''} />
     </>
   );
 }

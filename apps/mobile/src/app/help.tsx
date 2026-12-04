@@ -4,7 +4,6 @@ import { router } from 'expo-router';
 import { CONTACT, digits } from '@handdyman/shared';
 import { Frame } from '../components/Frame';
 import { Banner, Button, Card, Field, H, Icon, P, UI_ICONS } from '../components/ui';
-import { useBooking } from '../lib/booking';
 import { api, ApiError } from '../lib/api';
 import { C, useLayout } from '../lib/theme';
 
@@ -17,13 +16,11 @@ const FAQ = [
 ];
 
 export default function Help() {
-  const { catalog } = useBooking();
   const L = useLayout();
   const [phone, setPhone] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
   const [open, setOpen] = useState<number | null>(0);
-  const support = digits(catalog.supportPhone);
 
   async function resend() {
     if (digits(phone).length < 10) return setMsg({ tone: 'error', text: 'Enter the phone number you booked with.' });
@@ -34,9 +31,7 @@ export default function Help() {
   }
 
   const contacts = [
-    { icon: UI_ICONS.phone, label: 'Call us', sub: catalog.supportPhone, url: `tel:+${support}` },
-    { icon: UI_ICONS.chat, label: 'WhatsApp', sub: 'Usually replies in minutes', url: `https://wa.me/${support}` },
-    { icon: UI_ICONS.mail, label: 'Email', sub: CONTACT.email, url: `mailto:${CONTACT.email}` }
+    { icon: UI_ICONS.mail, label: 'Email us', sub: CONTACT.email, url: `mailto:${CONTACT.email}` }
   ];
 
   return (

@@ -117,7 +117,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <Footer supportPhone={cat.supportPhone} playUrl={playUrl} />
+      <Footer playUrl={playUrl} />
     </>
   );
 }

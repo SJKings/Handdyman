@@ -9,13 +9,11 @@ const PANELS = {
   contact: { title: 'Contact us', lines: [] as string[] }
 };
 
-export default function Footer({ supportPhone, playUrl }: { supportPhone: string; playUrl?: string }) {
+export default function Footer({ playUrl }: { playUrl?: string }) {
   const [panel, setPanel] = useState<keyof typeof PANELS | ''>('');
   const [appMsg, setAppMsg] = useState('');
   const p = panel ? PANELS[panel] : null;
-  const lines = panel === 'contact'
-    ? [`Phone & WhatsApp: ${supportPhone} (Mon–Sat, 7am–9pm)`, `Email: ${CONTACT.email}`, 'Have your booking code ready so we can help you faster.']
-    : p?.lines || [];
+  const lines = panel === 'contact' ? ['Have your booking code ready so we can help you faster.'] : p?.lines || [];
 
   return (
     <footer id="download" className="foot">
@@ -37,6 +35,7 @@ export default function Footer({ supportPhone, playUrl }: { supportPhone: string
         {p && (
           <div className="panel" role="region" aria-label={p.title}>
             <div className="panel-top"><strong style={{ fontSize: 22 }}>{p.title}</strong><button className="x-btn" aria-label="Close" onClick={() => setPanel('')}>×</button></div>
+            {panel === 'contact' && <p>Email us at <a href={`mailto:${CONTACT.email}`} style={{ fontWeight: 700, textDecoration: 'underline' }}>{CONTACT.email}</a> — we reply within one working day.</p>}
             {lines.map((l) => <p key={l}>{l}</p>)}
           </div>
         )}

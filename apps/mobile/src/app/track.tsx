@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { digits, formatNaira, normalizeCode, type PublicBooking } from '@handdyman/shared';
 import { Frame } from '../components/Frame';
@@ -75,7 +75,6 @@ export default function Track() {
 
   const active = b && b.status !== 'cancelled' && b.status !== 'done';
   const stepIndex = b ? STEPS.findIndex((s) => s.key === b.status) : -1;
-  const phone = digits(catalog.supportPhone);
 
   const form = (
     <Card style={{ gap: 12 }}>
@@ -131,11 +130,6 @@ export default function Track() {
                   <Text style={{ fontWeight: '800', color: C.ink }}>{b.pro.name}</Text>
                   <P size={13}>★ {b.pro.rating} · your Handdyman pro</P>
                 </View>
-                {phone ? (
-                  <Pressable style={st.round} accessibilityLabel="Call support about your pro" onPress={() => Linking.openURL(`tel:+${phone}`)}>
-                    <Icon d={UI_ICONS.phone} size={18} color={C.green2} />
-                  </Pressable>
-                ) : null}
               </Card>
             ) : active ? <Banner text="We’re matching you with a nearby pro. You’ll get an SMS when they’re assigned." /> : null}
 
@@ -181,6 +175,5 @@ function Row({ icon, text }: { icon: string; text: string }) {
 
 const st = StyleSheet.create({
   pill: { backgroundColor: C.mintBg, color: C.green2, fontWeight: '800', fontSize: 12, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, overflow: 'hidden' },
-  avatar: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
-  round: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.mintBg, alignItems: 'center', justifyContent: 'center' }
+  avatar: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' }
 });

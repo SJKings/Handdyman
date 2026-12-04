@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
-import { formatNaira, PAY, type PublicBooking } from '@handdyman/shared';
+import { CONTACT, formatNaira, PAY, type PublicBooking } from '@handdyman/shared';
 import type { PublicCatalog } from '@/lib/server';
 import { Check, ServiceIcon } from './Icons';
 
@@ -30,7 +30,7 @@ export default function BookFlow({ catalog }: { catalog: PublicCatalog }) {
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => { setF({ ...f, [k]: e.target.value }); setErrors({ ...errors, [k]: undefined }); setFormErr(''); };
 
   if (!catalog.acceptBookings) {
-    return <div className="done"><div className="card"><h2>Bookings are paused</h2><p style={{ margin: 0, color: 'var(--muted)' }}>We are not taking new bookings right now. Please try again later or call {catalog.supportPhone}.</p></div></div>;
+    return <div className="done"><div className="card"><h2>Bookings are paused</h2><p style={{ margin: 0, color: 'var(--muted)' }}>We are not taking new bookings right now. Please try again later or email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</p></div></div>;
   }
 
   async function submit() {
