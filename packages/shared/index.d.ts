@@ -62,3 +62,4 @@ export function publicBooking(b: Booking | null, pro?: Pro | null): PublicBookin
 export interface LegalSection { title: string; paragraphs?: string[]; bullets?: string[]; after?: string[] }
 export const CONTACT: { email: string; website: string; privacyUrl: string };
 export const PRIVACY: { title: string; updated: string; intro: string[]; sections: LegalSection[] };
+export function areaLabel(area: string): string;

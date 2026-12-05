@@ -39,7 +39,7 @@ const ICONS = {
   pest: 'm8 2 1.88 1.88 M14.12 3.88 16 2 M9 7.13v-1a3 3 0 1 1 6 0v1 M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6 M12 20v-9 M6.53 9C4.6 8.8 3 7.1 3 5 M6 13H2 M3 21c0-2.1 1.7-3.9 3.8-4 M20.97 5c0 2.1-1.6 3.8-3.5 4 M22 13h-4 M17.2 17c2.1.1 3.8 1.9 3.8 4',
   moving: 'M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2 M15 18H9 M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14 M17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
   gardening: 'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12',
-  locksmith: 'M7.5 21a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11z m21 2-9.6 9.6 m15.5 7.5 3 3L22 7l-3-3'
+  locksmith: 'M7.5 21a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11z M21 2l-9.6 9.6 M15.5 7.5l3 3L22 7l-3-3'
 };
 
 /** Service catalogue. Prices are starting prices in Naira; the admin can override them. */
@@ -98,6 +98,15 @@ const SERVICES = [
 ];
 
 const AREAS = ['Lekki', 'Ikeja', 'Victoria Island', 'Yaba', 'Surulere', 'Ajah', 'Wuse', 'Maitama'];
+const ABUJA_AREAS = ['Wuse', 'Maitama', 'Garki', 'Asokoro', 'Gwarinpa', 'Jabi', 'Utako', 'Wuye', 'Kubwa', 'Lugbe'];
+/** "Lekki, Lagos" / "Wuse, Abuja"; areas added in the admin that we don't know are shown as-is */
+function areaLabel(area) {
+  const a = String(area || '').trim();
+  if (!a) return '';
+  if (ABUJA_AREAS.includes(a)) return a + ', Abuja';
+  if (AREAS.includes(a)) return a + ', Lagos';
+  return a;
+}
 const SLOTS = ['8 – 10 am', '10 – 12 pm', '12 – 2 pm', '2 – 4 pm', '4 – 6 pm', '6 – 8 pm'];
 const STATUSES = ['new', 'assigned', 'onway', 'done', 'cancelled'];
 const STATUS_LABELS = { new: 'Booked', assigned: 'Pro assigned', onway: 'Pro on the way', done: 'Job done', cancelled: 'Cancelled' };
@@ -267,7 +276,7 @@ function publicBooking(b, pro) {
 const { CONTACT, PRIVACY } = require('./legal');
 
 module.exports = {
-  CONTACT, PRIVACY,
+  CONTACT, PRIVACY, areaLabel,
   BRAND, COLORS, ICONS, SERVICES, AREAS, SLOTS, STATUSES, STATUS_LABELS, PAY,
   DEFAULT_OFFERS, DEFAULT_PROS, DEFAULT_SETTINGS, CODE_ALPHABET,
   generateCode, normalizeCode, digits, formatNaira, serviceById, applyCatalog,

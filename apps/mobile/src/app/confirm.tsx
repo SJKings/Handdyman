@@ -13,7 +13,18 @@ export default function Confirm() {
   const { current } = useBooking();
   const L = useLayout();
   const [copied, setCopied] = useState(false);
-  const b = current?.booking.code === code ? current.booking : null;
+  const b = current && code && current.booking.code === code ? current.booking : null;
+
+  // Opened without a booking code (e.g. app reopened on this screen): nothing to confirm.
+  if (!code) {
+    return (
+      <Frame title="Booking">
+        <P>There is no new booking to show. Find an existing booking with its code, or book a service.</P>
+        <Button label="Find my booking" kind="dark" onPress={() => router.replace('/track')} style={{ marginTop: 16 }} />
+        <Button label="Back to home" kind="ghost" onPress={() => router.replace('/')} style={{ marginTop: 10 }} />
+      </Frame>
+    );
+  }
 
   const copy = async () => { await Clipboard.setStringAsync(code || ''); setCopied(true); setTimeout(() => setCopied(false), 2000); };
   const share = () => Share.share({ message: `My Handdyman booking code is ${code}${b ? ` — ${b.serviceLabel}, ${b.dayLabel}, ${b.slot}` : ''}.` }).catch(() => {});

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
-import { formatNaira } from '@handdyman/shared';
+import { areaLabel, formatNaira } from '@handdyman/shared';
 import { Frame } from '../components/Frame';
 import { Banner, Card, Chip, H, Icon, Logo, P, ServiceTile, UI_ICONS } from '../components/ui';
 import { useBooking } from '../lib/booking';
@@ -33,9 +33,9 @@ export default function Home() {
         ) : (
           <View style={st.top}>
             <H size={26}>Good to see you</H>
-            <Pressable onPress={() => setAreaOpen(true)} style={st.area}>
+            <Pressable onPress={() => setAreaOpen(true)} style={st.area} accessibilityLabel="Change area" accessibilityRole="button">
               <Icon d={UI_ICONS.pin} size={16} color={C.green2} />
-              <Text style={{ fontWeight: '700', color: C.ink }}>{area}, Lagos</Text>
+              <Text style={{ fontWeight: '700', color: C.ink }}>{areaLabel(area)}</Text>
             </Pressable>
           </View>
         )}
@@ -112,7 +112,7 @@ export default function Home() {
         <Pressable style={st.backdrop} onPress={() => setAreaOpen(false)}>
           <Pressable style={st.sheet} onPress={() => {}}>
             <H size={18}>Where should we come?</H>
-            <P>We currently cover these parts of Lagos.</P>
+            <P>We currently cover these parts of Lagos and Abuja.</P>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
               {catalog.areas.map((a) => <Chip key={a} label={a} active={a === area} onPress={() => { setArea(a); setAreaOpen(false); }} />)}
             </View>

@@ -11,12 +11,21 @@ import { C, useLayout } from '../lib/theme';
 type Errors = Partial<Record<keyof BookingInput, string>>;
 
 export default function Book() {
-  const { catalog, draft, setDraft, setCurrent } = useBooking();
+  const { catalog, draft, setDraft: saveDraft, setCurrent } = useBooking();
   const L = useLayout();
   const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
   const svc = catalog.services.find((s) => s.id === draft.serviceId);
+  // Editing a field clears its error message (and the banner once nothing is left to fix)
+  const setDraft = (patch: Parameters<typeof saveDraft>[0]) => {
+    saveDraft(patch);
+    const keys = Object.keys(patch) as (keyof BookingInput)[];
+    if (keys.some((k) => errors[k])) {
+      const next = { ...errors }; keys.forEach((k) => delete next[k]);
+      setErrors(next); if (!Object.keys(next).length) setMsg('');
+    }
+  };
 
   if (!svc || !draft.jobs.length) {
     return (

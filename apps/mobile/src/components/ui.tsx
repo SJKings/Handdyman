@@ -81,7 +81,7 @@ export function Field({ label, error, ...props }: TextInputProps & { label: stri
   return (
     <View style={{ gap: 6 }}>
       <Text style={s.label}>{label}</Text>
-      <TextInput placeholderTextColor="#8A9893" {...props} style={[s.input, error ? { borderColor: C.danger } : null, props.style]} />
+      <TextInput placeholderTextColor="#8A9893" accessibilityLabel={label} accessibilityHint={error || undefined} {...props} style={[s.input, error ? { borderColor: C.danger } : null, props.style]} />
       {error ? <Text style={s.err}>{error}</Text> : null}
     </View>
   );
