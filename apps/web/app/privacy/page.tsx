@@ -6,7 +6,7 @@ import { getCatalog } from '@/lib/server';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Handdyman',
+  title: 'Privacy Policy | Handdyman',
   description: 'How Handdyman collects, uses and protects your personal data.',
   alternates: { canonical: '/privacy' }
 };

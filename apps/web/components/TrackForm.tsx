@@ -67,7 +67,7 @@ export default function TrackForm() {
   return (
     <form className="dark-form" onSubmit={find} aria-label="Track a booking">
       <h3>Track a booking</h3>
-      <span style={{ fontSize: 15, color: 'var(--soft)', marginTop: -8 }}>Works on the web too — no app needed.</span>
+      <span style={{ fontSize: 15, color: 'var(--soft)', marginTop: -8 }}>Works on the web too. No app needed.</span>
       <label>Booking code
         <input className="dark-in" value={code} onChange={(e) => { setCode(e.target.value.toUpperCase()); setErr(''); }} placeholder="HD-XXXXX" autoComplete="off" style={{ letterSpacing: 2 }} />
       </label>

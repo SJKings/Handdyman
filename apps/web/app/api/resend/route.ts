@@ -5,7 +5,7 @@ import { fail, json, preflight, readBody, str } from '@/lib/http';
 export const dynamic = 'force-dynamic';
 
 /**
- * "Lost your code?" — looks up bookings for the phone number.
+ * "Lost your code?": looks up bookings for the phone number.
  * The reply never says whether a booking exists, so numbers cannot be probed.
  * Hook an SMS provider in here (e.g. Termii, Twilio) to actually text the code.
  */

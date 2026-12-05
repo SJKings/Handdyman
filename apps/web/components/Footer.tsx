@@ -21,7 +21,7 @@ export default function Footer({ playUrl }: { playUrl?: string }) {
         <div className="foot-cta">
           <div>
             <h2>Something broken? Fixed by tomorrow.</h2>
-            <p>Get the Handdyman app — free on Android.</p>
+            <p>Get the Handdyman app, free on Android.</p>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'flex-start' }}>
             {playUrl ? (
@@ -35,7 +35,7 @@ export default function Footer({ playUrl }: { playUrl?: string }) {
         {p && (
           <div className="panel" role="region" aria-label={p.title}>
             <div className="panel-top"><strong style={{ fontSize: 22 }}>{p.title}</strong><button className="x-btn" aria-label="Close" onClick={() => setPanel('')}>×</button></div>
-            {panel === 'contact' && <p>Email us at <a href={`mailto:${CONTACT.email}`} style={{ fontWeight: 700, textDecoration: 'underline' }}>{CONTACT.email}</a> — we reply within one working day.</p>}
+            {panel === 'contact' && <p>Email us at <a href={`mailto:${CONTACT.email}`} style={{ fontWeight: 700, textDecoration: 'underline' }}>{CONTACT.email}</a>. We reply within one working day.</p>}
             {lines.map((l) => <p key={l}>{l}</p>)}
           </div>
         )}

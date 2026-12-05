@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic';
 const FAQ = [
   ['I lost my booking code. What now?', 'It’s in the text message we sent. You can also tap “Lost your code? Resend it” above and enter the phone number you booked with.'],
   ['How do I pay?', 'Pay your pro by cash, card or transfer after the job, or pay by card in the app. You are only charged when the work is done.'],
-  ['Can I reschedule or cancel?', 'Yes — free up to 2 hours before your arrival window. Find your booking with your code and choose Reschedule or Cancel.'],
+  ['Can I reschedule or cancel?', 'Yes, free up to 2 hours before your arrival window. Find your booking with your code and choose Reschedule or Cancel.'],
   ['Who are the pros?', 'Independent tradespeople who have passed our ID and skills checks before taking their first job.']
 ];
 
@@ -97,7 +97,7 @@ export default async function Home() {
           <div className="track-copy">
             <span className="kicker">Your booking code</span>
             <h2 style={{ margin: 0, fontSize: 'clamp(32px, 3.6vw, 48px)', lineHeight: 1.1, letterSpacing: -1.2 }}>Everything about your booking, in one code</h2>
-            <p>Every booking gets a short code like HD-7K3Q9. With it and the last 4 digits of your phone you can see your pro, reschedule or cancel — on the app or right here.</p>
+            <p>Every booking gets a short code like HD-7K3Q9. With it and the last 4 digits of your phone you can see your pro, reschedule or cancel, on the app or right here.</p>
             <div className="feature"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E7A4B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg></span><span><strong>Vetted, rated pros</strong><small>ID and skills checked before their first job.</small></span></div>
             <div className="feature"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E7A4B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2" /><path d="M12 12h.01M17 12h.01M7 12h.01" /></svg></span><span><strong>Pay after the job</strong><small>Cash, card or transfer once you are happy with the work.</small></span></div>
             <div className="feature"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E7A4B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg></span><span><strong>Change of plans? No problem</strong><small>Reschedule or cancel free up to 2 hours before.</small></span></div>

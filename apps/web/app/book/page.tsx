@@ -4,7 +4,7 @@ import BookFlow from '@/components/BookFlow';
 import { getCatalog } from '@/lib/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Book a service — Handdyman' };
+export const metadata = { title: 'Book a service | Handdyman' };
 
 export default async function BookPage() {
   const cat = await getCatalog();
